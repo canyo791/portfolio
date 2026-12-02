@@ -28,20 +28,20 @@
      "en": "Jack",
      "items": [
       [
-       "Jack_attack_blue_air2",
-       "Jack_attack_blue_air2.webp"
-      ],
-      [
-       "Jack_attack1_blue",
+       "attack1_blue",
        "Jack_attack1_blue.webp"
       ],
       [
-       "Jack_attack2_blue",
+       "attack2_blue",
        "Jack_attack2_blue.webp"
       ],
       [
-       "Jack_attack3_blue",
+       "attack3_blue",
        "Jack_attack3_blue.webp"
+      ],
+      [
+       "attack_blue_air2",
+       "Jack_attack_blue_air2.webp"
       ]
      ],
      "sub": {
@@ -56,7 +56,7 @@
         "Jack_attack_red_skill2.webp"
        ],
        [
-        "attack_blue_air_2",
+        "attack_blue_air2",
         "attack_blue_air_2.webp"
        ],
        [
@@ -83,35 +83,35 @@
      "en": "Pero",
      "items": [
       [
-       "Pero_idle",
+       "idle",
        "Pero_idle.gif"
       ],
       [
-       "Pero_run",
+       "run",
        "Pero_run.gif"
       ],
       [
-       "Pero_run_stop",
+       "run_stop",
        "Pero_run_stop.gif"
       ],
       [
-       "Pero_Candy_idle",
+       "Candy_idle",
        "Pero_Candy_idle.webp"
       ],
       [
-       "Pero_candy_wear",
+       "candy_wear",
        "Pero_candy_wear.webp"
       ],
       [
-       "Pero_Broom_fly",
+       "Broom_fly",
        "Pero_Broom_fly.gif"
       ],
       [
-       "Pero_Broom_recall_ride",
+       "Broom_recall_ride",
        "Pero_Broom_recall_ride.gif"
       ],
       [
-       "Pero_use_Magic",
+       "use_Magic",
        "Pero_use_Magic.webp"
       ],
       [
