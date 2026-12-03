@@ -704,6 +704,10 @@ img.ctr{position:absolute!important;max-width:none!important;max-height:none!imp
 .hfeat .pw .bar{display:none}
 .home-feat .hero .in{padding-top:40px;padding-bottom:56px}
 @media (max-width:860px){.home-feat .hero .in{grid-template-columns:1fr}.home-feat .hreel{order:0}.hfeat .pw{grid-template-columns:1fr;gap:8px}.hfeat .pw-cap,.hfeat .pw-media{grid-column:1;grid-row:auto}}
+.hidebtn{display:none;margin-top:14px}
+body.editing .hidebtn{display:inline-flex}
+.is-hidden .phead{position:relative}
+body.editing .is-hidden::before{content:"숨김 중 — 방문자에게는 안 보이는 페이지예요";display:block;background:#111;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;margin-bottom:16px;position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -1292,7 +1296,7 @@ function renderHome(){
     let title,sub,href,yt,file,dir,color;
     if(key.startsWith("anim:")){ const w=DATA.animations[+key.slice(5)]; if(!w) return;
       title=w.en||w.ko; sub=w.ko; href="#animation"; yt=w.youtube; file=w.file; dir="animation"; color="#f2a9bd"; }
-    else { const p=DATA.projects.find(x=>x.id===key); if(!p) return;
+    else { const p=DATA.projects.find(x=>x.id===key); if(!p||(p.hidden&&!editing)) return;
       title=p.title; sub=p.team||""; href="#"+p.id; yt=p.youtube; file=p.reel; dir=p.dir; color=PWC[p.id]||"#111"; }
     const a=document.createElement("a"); a.className="pw"; a.href=href; a.style.setProperty("--pwc",color);
     const m=document.createElement("div"); m.className="pw-media";
@@ -1314,7 +1318,9 @@ function render(){
   document.querySelectorAll("[data-sec]").forEach(el=>{ const [a,b]=el.dataset.sec.split("."); const n=el.cloneNode(false); el.replaceWith(n); bindText(n,DATA.sections[a],b); });
   const P=DATA.projects, W=DATA.animations;
   const pb=document.getElementById("proj-pages"); pb.innerHTML="";
+  document.querySelectorAll("nav a[href^='#']").forEach(a=>{ const pr=P.find(x=>"#"+x.id===a.getAttribute("href")); a.hidden=!!(pr&&pr.hidden&&!editing); });
   P.forEach(p=>{
+    if(p.hidden&&!editing) return;
     const s=document.createElement("section"); s.className="project"+(THEMES[p.id]?" themed theme-"+p.id:""); s.id=p.id;
     const chips=p.parts.map(x=>`<span class="${x==="Spine"?"hl":""}">${x}</span>`).join("");
     const ytUrl=p.youtube?`https://youtu.be/${p.youtube}`:p.yt;
@@ -1327,6 +1333,7 @@ function render(){
         <div class="row"><b>Part</b><span class="chips">${chips}</span></div>
         ${p.events?`<div class="row"><b>Event</b><ul class="events">${p.events.map((_,i)=>E(p.events,i,"li")).join("")}</ul></div>`:""}
        </div>
+       <button class="btn sm hidebtn" type="button">${p.hidden?"🙈 숨김 중 · 홈페이지에 보이기":"이 프로젝트 숨기기"}</button>
        ${ytUrl?`<div class="yt"><a class="btn" href="${ytUrl}" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>`:""}
       </div><div class="right"></div></div>`;
     const right=s.querySelector(".right"); let preDone=false;
@@ -1368,6 +1375,8 @@ function render(){
       if(THEMES[p.id].title){ const h=s.querySelector("h3"); h&&h.insertAdjacentHTML("afterbegin",THEMES[p.id].title); } }
     { const order=pageOrder(), i=order.indexOf(p.id), pv=order[i-1], nx=order[i+1];
       s.insertAdjacentHTML("beforeend",`<div class="pnext">${pv?`<a class="btn" href="#${pv}">← ${pageName(pv)}</a>`:"<span></span>"}${nx?`<a class="btn" href="#${nx}">${pageName(nx)} →</a>`:""}</div>`); }
+    { const hb=s.querySelector(".hidebtn"); if(hb) hb.onclick=()=>{ p.hidden=!p.hidden; markDirty(); render(); toast(p.hidden?"숨겼어요 · 저장하면 홈페이지에서 안 보여요":"다시 보이게 했어요 · 저장하기를 눌러 주세요"); }; }
+    if(p.hidden) s.classList.add("is-hidden");
     hydrate(s); const pg=document.createElement("div"); pg.className="page projpage"; pg.dataset.page=p.id;
     const w=document.createElement("div"); w.className="wrap"; w.appendChild(s); pg.appendChild(w); pb.appendChild(pg);
   });
@@ -1410,7 +1419,8 @@ addEventListener("keydown",e=>{ if(!lb.classList.contains("on")) return; if(e.ke
 
 /* ---------- pages ---------- */
 const links=[...document.querySelectorAll("nav.top .links a")];
-function pageOrder(){ return ["home",...DATA.projects.map(p=>p.id),"animation"]; }
+const visProj=()=>DATA.projects.filter(p=>editing||!p.hidden);
+function pageOrder(){ return ["home",...visProj().map(p=>p.id),"animation"]; }
 function pageName(id){ if(id==="home") return "Home"; if(id==="animation") return (DATA.sections&&DATA.sections.animation&&DATA.sections.animation.en)||"Animation"; const p=DATA.projects.find(x=>x.id===id); return p?p.title:id; }
 let CUR="home";
 function showPage(id,opt={}){
@@ -1437,7 +1447,7 @@ function setupPages(){
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h==="contact"){ document.getElementById("contact").scrollIntoView({behavior:"smooth"}); return; }
-  if(h==="projects"){ showPage(DATA.projects[0].id); return; }
+  if(h==="projects"){ showPage(pageOrder()[1]); return; }
   if(!h||h==="top"){ showPage("home"); return; }
   showPage(h);
 }
@@ -1469,8 +1479,8 @@ addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValu
 const pick=document.createElement("input"); pick.type="file"; pick.accept="image/*,video/*"; pick.hidden=true; document.body.appendChild(pick);
 function chooseFile(){ return new Promise(res=>{ pick.value=""; pick.onchange=()=>res(pick.files[0]||null); pick.click(); }); }
 
-function enterEdit(){ editing=true; document.body.classList.add("editing"); try{ renderHome(); }catch{} setEditable(true); document.querySelectorAll("details.fold").forEach(d=>d.open=true); }
-function exitEdit(){ if(dirty && !confirmLeave()) return; editing=false; document.body.classList.remove("editing"); try{ renderHome(); }catch{} setEditable(false); say(""); }
+function enterEdit(){ editing=true; document.body.classList.add("editing"); try{ render(); }catch{} setEditable(true); document.querySelectorAll("details.fold").forEach(d=>d.open=true); }
+function exitEdit(){ if(dirty && !confirmLeave()) return; editing=false; document.body.classList.remove("editing"); try{ render(); }catch{} setEditable(false); say(""); }
 let leaveArmed=false;
 function confirmLeave(){ if(leaveArmed){ leaveArmed=false; return true; } leaveArmed=true; toast("저장 안 한 변경이 있어요. 그래도 끝내려면 [편집 끝내기]를 한 번 더 누르세요.",true); setTimeout(()=>leaveArmed=false,5000); return false; }
 document.getElementById("doneBtn").onclick=exitEdit;
