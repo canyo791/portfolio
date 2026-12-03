@@ -686,16 +686,19 @@ img.ctr{position:absolute!important;max-width:none!important;max-height:none!imp
 
 /* home without showreel: the 3 selected works become the hero */
 .home-feat .hwork{display:none}
-.home-feat .hero .in{grid-template-columns:.78fr 1.22fr;gap:48px}
+.home-feat .hero .in{grid-template-columns:.85fr 1.15fr;gap:48px}
 .hf-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
 .hf-head b{font-size:22px;font-weight:700;letter-spacing:-.02em}.hf-head span{font-size:13px;color:var(--mid)}
-.hfeat{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.hfeat .pw:first-child{grid-column:1/-1}
-.hfeat .pw:first-child .pw-cap b{font-size:20px!important}
-.hfeat .pw-cap{margin-top:8px}.hfeat .pw-cap b{font-size:16px!important}
-.hfeat .pw .bar{margin-top:5px}
+.hfeat{display:grid;grid-template-columns:1fr;gap:14px}
+.hfeat .pw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center}
+.hfeat .pw-cap{flex-direction:column;align-items:flex-start;gap:4px;margin-top:0}
+.hfeat .pw-cap b{font-size:20px!important}.hfeat .pw-cap span{font-size:13px}
+.hfeat .pw-cap i{margin:6px 0 0;opacity:.55;transform:none}
+.hfeat .pw:hover .pw-cap i{opacity:1}
+.hfeat .pw-cap{grid-column:2;grid-row:1;border-left:3px solid var(--pwc,#111);padding-left:14px}
+.hfeat .pw .bar{display:none}
 .home-feat .hero .in{padding-top:40px;padding-bottom:56px}
-@media (max-width:860px){.home-feat .hero .in{grid-template-columns:1fr}.home-feat .hreel{order:0}.hfeat .pw-cap{flex-wrap:wrap;gap:2px 8px}}
+@media (max-width:860px){.home-feat .hero .in{grid-template-columns:1fr}.home-feat .hreel{order:0}.hfeat .pw{grid-template-columns:1fr;gap:8px}.hfeat .pw-cap{grid-column:1;grid-row:auto}}
 </style>
 </head>
 <body>
