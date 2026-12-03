@@ -683,6 +683,19 @@ img.ctr{position:absolute!important;max-width:none!important;max-height:none!imp
 .theme-hallow-stone .card{background:#241f2d!important}.theme-devi-rush .card{background:#2a121b!important}
 .btl{opacity:.85}
 .mailalt{margin-top:10px;font-size:13px;opacity:.75}.mailalt a{color:inherit;text-decoration:underline;text-underline-offset:3px}.mailalt a:hover{opacity:1;color:var(--accent,#f7c6d4)}
+
+/* home without showreel: the 3 selected works become the hero */
+.home-feat .hwork{display:none}
+.home-feat .hero .in{grid-template-columns:.78fr 1.22fr;gap:48px}
+.hf-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.hf-head b{font-size:22px;font-weight:700;letter-spacing:-.02em}.hf-head span{font-size:13px;color:var(--mid)}
+.hfeat{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hfeat .pw:first-child{grid-column:1/-1}
+.hfeat .pw:first-child .pw-cap b{font-size:20px!important}
+.hfeat .pw-cap{margin-top:8px}.hfeat .pw-cap b{font-size:16px!important}
+.hfeat .pw .bar{margin-top:5px}
+.home-feat .hero .in{padding-top:40px;padding-bottom:56px}
+@media (max-width:860px){.home-feat .hero .in{grid-template-columns:1fr}.home-feat .hreel{order:0}.hfeat .pw-cap{flex-wrap:wrap;gap:2px 8px}}
 </style>
 </head>
 <body>
@@ -1260,6 +1273,12 @@ function renderHome(){
   hydrate(box);
   document.querySelectorAll("[data-home]").forEach(el=>{ const n=el.cloneNode(false); el.replaceWith(n); bindText(n,H,el.dataset.home); });
   const g=document.getElementById("homeWork"); g.innerHTML="";
+  const feat=!editing&&!ytId(H.youtube)&&!H.file;
+  document.body.classList.toggle("home-feat",feat);
+  const tgt=feat?box:g;
+  if(feat){ box.innerHTML=`<div class="hf-head"><b></b><span></span></div><div class="hfeat"></div>`;
+    box.querySelector(".hf-head b").textContent=H.title||"Selected Work"; box.querySelector(".hf-head span").textContent=H.sub||""; }
+  const grid=feat?box.querySelector(".hfeat"):g;
   const picks=H.picks||["hallow-stone","devi-rush","anim:0"];
   picks.forEach(key=>{
     let title,sub,href,yt,file,dir,color;
@@ -1276,7 +1295,7 @@ function renderHome(){
     a.appendChild(m);
     a.insertAdjacentHTML("beforeend",`<div class="pw-cap"><b></b><span></span><i>보러 가기 →</i></div><div class="bar"></div>`);
     a.querySelector(".pw-cap b").textContent=title; a.querySelector(".pw-cap span").textContent=sub;
-    g.appendChild(a);
+    grid.appendChild(a);
   });
 }
 
@@ -1442,8 +1461,8 @@ addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValu
 const pick=document.createElement("input"); pick.type="file"; pick.accept="image/*,video/*"; pick.hidden=true; document.body.appendChild(pick);
 function chooseFile(){ return new Promise(res=>{ pick.value=""; pick.onchange=()=>res(pick.files[0]||null); pick.click(); }); }
 
-function enterEdit(){ editing=true; document.body.classList.add("editing"); setEditable(true); document.querySelectorAll("details.fold").forEach(d=>d.open=true); }
-function exitEdit(){ if(dirty && !confirmLeave()) return; editing=false; document.body.classList.remove("editing"); setEditable(false); say(""); }
+function enterEdit(){ editing=true; document.body.classList.add("editing"); try{ renderHome(); }catch{} setEditable(true); document.querySelectorAll("details.fold").forEach(d=>d.open=true); }
+function exitEdit(){ if(dirty && !confirmLeave()) return; editing=false; document.body.classList.remove("editing"); try{ renderHome(); }catch{} setEditable(false); say(""); }
 let leaveArmed=false;
 function confirmLeave(){ if(leaveArmed){ leaveArmed=false; return true; } leaveArmed=true; toast("저장 안 한 변경이 있어요. 그래도 끝내려면 [편집 끝내기]를 한 번 더 누르세요.",true); setTimeout(()=>leaveArmed=false,5000); return false; }
 document.getElementById("doneBtn").onclick=exitEdit;
