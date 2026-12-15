@@ -143,10 +143,15 @@
               "hidden": true
             }
           ],
-          "story": {
-            "title": "스토리보드 · 페로 첫 등장",
-            "file": "Pero_storyboard.webp",
-            "note": "컷씬에 쓰일 페로 모션 리소스와 재생 순서를 정리한 스토리보드예요. 누르면 크게 볼 수 있어요."
+          "strip": {
+            "title": "스토리보드",
+            "wide": true,
+            "items": [
+              [
+                "페로 첫 등장 스토리보드",
+                "Pero_storyboard.webp"
+              ]
+            ]
           }
         },
         {
