@@ -756,6 +756,7 @@ body.editing .tool-icons{display:none}
 .row.award ul li::before{content:"🏆";margin-right:6px}
 .row.award b{color:#f5a25a!important}
 .awards li::marker{content:none}
+.pw-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;padding-left:4px;box-sizing:border-box;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1364,15 +1365,16 @@ function renderHome(){
   const grid=feat?box.querySelector(".hfeat"):g;
   const picks=H.picks||["hallow-stone","devi-rush","anim:0"];
   picks.forEach(key=>{
-    let title,sub,href,yt,file,dir,color;
+    let title,sub,href,yt,file,dir,color,pv;
     if(key.startsWith("anim:")){ const w=DATA.animations[+key.slice(5)]; if(!w) return;
-      title=w.en||w.ko; sub=w.ko; href="#animation"; yt=w.youtube; file=w.file; dir="animation"; color="#f2a9bd"; }
+      title=w.en||w.ko; sub=w.ko; href="#animation"; yt=w.youtube; file=w.file; dir="animation"; color="#f2a9bd"; pv=w.preview; }
     else { const p=DATA.projects.find(x=>x.id===key); if(!p||(p.hidden&&!editing)) return;
-      title=p.title; sub=p.team||""; href="#"+p.id; yt=p.youtube; file=p.reel; dir=p.dir; color=PWC[p.id]||"#111"; }
+      title=p.title; sub=p.team||""; href="#"+p.id; yt=p.youtube; file=p.reel; dir=p.dir; color=PWC[p.id]||"#111"; pv=p.preview; }
     const a=document.createElement("a"); a.className="pw"; a.href=href; a.style.setProperty("--pwc",color);
     const m=document.createElement("div"); m.className="pw-media";
     const yid=ytId(yt);
-    if(yid){ const f=document.createElement("iframe"); f.src=`https://www.youtube-nocookie.com/embed/${yid}?autoplay=1&mute=1&loop=1&playlist=${yid}&controls=0&modestbranding=1&rel=0&playsinline=1`; f.allow="autoplay; encrypted-media"; f.loading="lazy"; f.tabIndex=-1; f.title=title; m.appendChild(f); }
+    if(pv){ m.appendChild(mediaFor(dir,pv,false)); }
+    else if(yid){ const im=new Image(); im.alt=title; im.loading="lazy"; im.src=`https://i.ytimg.com/vi/${yid}/maxresdefault.jpg`; im.onerror=()=>{ im.onerror=null; im.src=`https://i.ytimg.com/vi/${yid}/hqdefault.jpg`; }; m.appendChild(im); m.insertAdjacentHTML("beforeend",`<span class="pw-play">▶</span>`); }
     else if(file){ m.appendChild(mediaFor(dir,file,false)); }
     else m.appendChild(phEl());
     a.appendChild(m);
