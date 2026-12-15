@@ -752,6 +752,10 @@ body.editing .tool-icons{display:none}
 .storyb .slot{position:relative;aspect-ratio:auto!important;min-height:120px;background:#fff}
 .storyb .slot img{position:static!important;display:block;width:100%!important;height:auto!important;object-fit:contain}
 .storyb figcaption{font-size:13px;padding:10px 16px;background:#241f2d;color:#f3ede6;opacity:.85}
+.row.award ul li{font-weight:700}
+.row.award ul li::before{content:"🏆";margin-right:6px}
+.row.award b{color:#f5a25a!important}
+.awards li::marker{content:none}
 </style>
 </head>
 <body>
@@ -1399,6 +1403,7 @@ function render(){
         ${p.period!==undefined?`<div class="row"><b>Period</b>${E(p,"period")}</div>`:""}
         ${p.role!==undefined?`<div class="row"><b>Role</b>${E(p,"role")}</div>`:""}
         <div class="row"><b>Part</b><span class="chips">${chips}</span></div>
+        ${p.awards&&p.awards.length?`<div class="row award"><b>Award</b><ul class="events awards">${p.awards.map((_,i)=>E(p.awards,i,"li")).join("")}</ul></div>`:""}
         ${p.events?`<div class="row"><b>Event</b><ul class="events">${p.events.map((_,i)=>E(p.events,i,"li")).join("")}</ul></div>`:""}
        </div>
        <button class="btn sm hidebtn" type="button">${p.hidden?"🙈 숨김 중 · 홈페이지에 보이기":"이 프로젝트 숨기기"}</button>
