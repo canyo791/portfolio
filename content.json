@@ -656,7 +656,8 @@
         ],
         "hidden": true
       },
-      "hidden": true
+      "hidden": false,
+      "reelHidden": true
     }
   ],
   "animations": [
