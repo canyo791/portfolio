@@ -101,7 +101,25 @@
             [
               "candy_wear",
               "Pero_candy_wear.webp"
-            ],
+            ]
+          ],
+          "cut": [
+            {
+              "title": "페로 첫 등장 컷씬",
+              "file": "Pero_intro_cutscene.mp4",
+              "youtube": "",
+              "desc": "게임 속 마녀 페로가 처음 등장하는 장면을 Unity에서 녹화한 영상이에요.",
+              "notes": [
+                "페로 등장·이동 스프라이트 모션 제작",
+                "컷씬 구현과 대화창은 팀원 작업이에요"
+              ]
+            }
+          ]
+        },
+        {
+          "ko": "마녀",
+          "en": "Pero · Magic",
+          "items": [
             [
               "Broom_fly",
               "Pero_Broom_fly.webp"
@@ -121,23 +139,13 @@
           ],
           "cut": [
             {
-              "title": "페로 첫 등장 컷씬",
-              "file": "Pero_intro_cutscene.mp4",
-              "youtube": "",
-              "desc": "게임 속 마녀 페로가 처음 등장하는 장면을 Unity에서 녹화한 영상이에요.",
-              "notes": [
-                "페로 등장·이동 스프라이트 모션 제작",
-                "컷씬 구현과 대화창은 팀원 작업이에요"
-              ]
-            },
-            {
               "title": "페로 마법 부여 컷씬",
               "file": "Pero_magic_cutscene.mp4",
               "youtube": "",
               "desc": "페로가 마법을 부여하는 장면을 Unity에서 녹화한 영상이에요.",
               "notes": [
                 "페로 마법 부여·이동 스프라이트 모션 제작",
-                "컷씬 연출과 대화창은 팀원 작업이에요"
+                "컷씬 구현과 대화창은 팀원 작업이에요"
               ]
             }
           ]
