@@ -745,6 +745,7 @@ details.fold{display:none}body.editing details.fold{display:block}
 #profTools>span,#profTools .tadd{display:none}
 body.editing #profTools>span{display:inline-flex}body.editing #profTools .tadd{display:inline-block}
 body.editing .tool-icons{display:none}
+.sec-hidden{opacity:.55}.sec-hidden .ghead h4::after{content:"  · 숨김 중 (방문자에게 안 보여요)";font-size:12px;font-weight:600;opacity:.8}
 </style>
 </head>
 <body>
@@ -1418,7 +1419,7 @@ function render(){
       if(gr.strip){ g.insertAdjacentHTML("beforeend",`<div class="sub">${E(gr.strip,"title")}</div>`); g.appendChild(strip(gr.strip.items,p.dir,gr.strip.wide)); }
       s.appendChild(g);
     });
-    if(p.process){ const pr=p.process; const g=document.createElement("div"); g.className="group process";
+    if(p.process&&(!p.process.hidden||editing)){ const pr=p.process; const g=document.createElement("div"); g.className="group process"+(pr.hidden?" sec-hidden":"");
       g.innerHTML=`<div class="ghead"><h4>${E(pr,"ko")}</h4>${E(pr,"en","span","en")}<span class="rule"></span></div>`;
       const fl=document.createElement("div"); fl.className="flow";
       pr.items.forEach((it,i)=>{
