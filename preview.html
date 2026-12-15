@@ -748,6 +748,10 @@ body.editing .tool-icons{display:none}
 .sec-hidden{opacity:.55}.sec-hidden .ghead h4::after{content:"  · 숨김 중 (방문자에게 안 보여요)";font-size:12px;font-weight:600;opacity:.8}
 .no-reel .phead{grid-template-columns:1fr!important}.no-reel .phead>.right{display:none}
 .right.sec-hidden::before{content:"숨김 중 · 방문자에게 안 보여요";display:block;font-size:12px;font-weight:600;margin-bottom:8px}
+.storyb{margin:0;border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;border:1px solid rgba(255,255,255,.12)}
+.storyb .slot{position:relative;aspect-ratio:auto!important;min-height:120px;background:#fff}
+.storyb .slot img{position:static!important;display:block;width:100%!important;height:auto!important;object-fit:contain}
+.storyb figcaption{font-size:13px;padding:10px 16px;background:#241f2d;color:#f3ede6;opacity:.85}
 </style>
 </head>
 <body>
@@ -1419,6 +1423,12 @@ function render(){
         g.appendChild(dt); host=dt; }
       host.appendChild(grid(gr.items,p.dir,gr.lg));
       if(gr.sub){ host.insertAdjacentHTML("beforeend",`<div class="sub">${E(gr.sub,"title")}</div>`); host.appendChild(grid(gr.sub.items,p.dir)); }
+      if(gr.story&&(!gr.story.hidden||editing)){ const st=gr.story; g.insertAdjacentHTML("beforeend",`<div class="sub">${E(st,"title")}</div>`);
+        const f=document.createElement("figure"); f.className="storyb"; const m=makeSlot(p.dir,()=>st.file,v=>{st.file=v;},false); f.appendChild(m);
+        const idx=CARDS.push({label:()=>st.title||"스토리보드", dir:p.dir, files:()=>[st.file]})-1;
+        f.addEventListener("click",e=>{ if(editing||!st.file) return; openLB(idx); });
+        if(st.note!==undefined) f.insertAdjacentHTML("beforeend",E(st,"note","figcaption"));
+        g.appendChild(f); }
       if(gr.strip){ g.insertAdjacentHTML("beforeend",`<div class="sub">${E(gr.strip,"title")}</div>`); g.appendChild(strip(gr.strip.items,p.dir,gr.strip.wide)); }
       s.appendChild(g);
     });
