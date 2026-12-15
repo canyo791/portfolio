@@ -708,6 +708,16 @@ img.ctr{position:absolute!important;max-width:none!important;max-height:none!imp
 body.editing .hidebtn{display:inline-flex}
 .is-hidden .phead{position:relative}
 body.editing .is-hidden::before{content:"숨김 중 — 방문자에게는 안 보이는 페이지예요";display:block;background:#111;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;margin-bottom:16px;position:relative;z-index:2}
+.cutscene{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px;align-items:center;margin:6px 0 26px}
+.cutscene .ytin{display:none}body.editing .cutscene .ytin{display:flex}
+.cut-info .cut-k{font-size:11.5px;font-weight:700;letter-spacing:.18em;opacity:.6;margin-bottom:8px}
+.cut-info h5{font-size:22px;font-weight:700;margin:0 0 10px;letter-spacing:-.02em}
+.cut-info .cut-d{font-size:14.5px;line-height:1.7;opacity:.85;margin:0 0 12px}
+.cut-notes{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;line-height:1.5}
+.cut-notes li{padding-left:16px;position:relative}.cut-notes li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent,#f5a25a)}
+.cut-tip{font-size:12px;opacity:.5;margin:14px 0 0}
+.theme-hallow-stone .cut-notes li::before{background:#f5a25a}
+@media(max-width:860px){.cutscene{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1346,6 +1356,12 @@ function render(){
       g.innerHTML=`<div class="ghead"><h4>${E(gr,"ko")}</h4>${E(gr,"en","span","en")}<span class="rule"></span><span class="ct">${n} motions</span></div>`+(gr.note!==undefined?E(gr,"note","p","note"):"");
       const useBoard=gr.items.filter(it=>[].concat(it[1]).some(Boolean)).length>=2;
       let host=g;
+      if(gr.cut){ const c=gr.cut; c.notes=c.notes||[]; const cw=document.createElement("div"); cw.className="cutscene";
+        const rl=reel(c,"file",p.dir,c.title||"컷씬"); cw.appendChild(rl);
+        const v=rl.querySelector("video"); if(v){ v.muted=true; v.loop=true; v.autoplay=true; io.observe(v); }
+        const info=document.createElement("div"); info.className="cut-info";
+        info.innerHTML=`<div class="cut-k">CUTSCENE</div><h5>${E(c,"title")}</h5>${c.desc!==undefined?E(c,"desc","p","cut-d"):""}<ul class="cut-notes">${c.notes.map((_,i)=>E(c.notes,i,"li")).join("")}</ul><p class="cut-tip">소리를 들으려면 영상의 🔈 버튼을 눌러 주세요</p>`;
+        cw.appendChild(info); g.appendChild(cw); }
       if(useBoard){ g.appendChild(board(gr,p.dir,p.parts.includes("Spine")?"Spine Motion":p.parts.includes("Sprite")?"Sprite Motion":"Motion"));
         const dt=document.createElement("details"); dt.className="fold"; dt.open=editing||FOLD.has(gr);
         dt.innerHTML=`<summary><span class="tw">▸</span> 개별 모션 펼쳐 보기 (${n})<b>하나씩 크게 보기</b></summary>`;
