@@ -1223,7 +1223,7 @@ function addCard(arr, dir){
 }
 const SEL=new WeakMap(), FOLD=new WeakSet();
 function board(gr,dir,ttl){
-  const cuts=gr.cut?[].concat(gr.cut).filter(c=>c.file):[];
+  const cuts=gr.cut?[].concat(gr.cut).filter(c=>c.file&&!c.hidden):[];
   const keyOf=it=>[].concat(it[1]).join("|");
   const items=[...cuts.map(c=>{ const it=[c.title||"컷씬",c.file]; it.cut=c; return it; }), ...gr.items.filter(it=>[].concat(it[1]).some(Boolean))];
   let cur=items.find(it=>keyOf(it)===SEL.get(gr))||items[0];
@@ -1405,7 +1405,7 @@ function render(){
       const g=document.createElement("div"); g.className="group";
       const n=gr.items.length+(gr.sub?gr.sub.items.length:0);
       g.innerHTML=`<div class="ghead"><h4>${E(gr,"ko")}</h4>${E(gr,"en","span","en")}<span class="rule"></span><span class="ct">${n} motions</span></div>`+(gr.note!==undefined?E(gr,"note","p","note"):"");
-      const useBoard=gr.items.filter(it=>[].concat(it[1]).some(Boolean)).length+(gr.cut?[].concat(gr.cut).length:0)>=2;
+      const useBoard=gr.items.filter(it=>[].concat(it[1]).some(Boolean)).length+(gr.cut?[].concat(gr.cut).filter(c=>c.file&&!c.hidden).length:0)>=2;
       let host=g;
 
       if(useBoard){ g.appendChild(board(gr,p.dir,p.parts.includes("Spine")?"Spine Motion":p.parts.includes("Sprite")?"Sprite Motion":"Motion"));

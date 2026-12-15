@@ -113,6 +113,10 @@
             [
               "Broom_idle",
               "Broom_idle.gif"
+            ],
+            [
+              "use_Magic",
+              "Pero_use_Magic.webp"
             ]
           ],
           "cut": [
@@ -124,20 +128,9 @@
               "notes": [
                 "페로 등장·이동 스프라이트 모션 제작",
                 "컷씬 구현과 대화창은 팀원 작업이에요"
-              ]
-            }
-          ]
-        },
-        {
-          "ko": "마녀",
-          "en": "Pero · Magic",
-          "items": [
-            [
-              "use_Magic",
-              "Pero_use_Magic.webp"
-            ]
-          ],
-          "cut": [
+              ],
+              "hidden": true
+            },
             {
               "title": "페로 마법 부여 컷씬",
               "file": "Pero_magic_cutscene.mp4",
@@ -146,7 +139,8 @@
               "notes": [
                 "페로 마법 부여·이동 스프라이트 모션 제작",
                 "컷씬 구현과 대화창은 팀원 작업이에요"
-              ]
+              ],
+              "hidden": true
             }
           ]
         },
@@ -660,7 +654,7 @@
           ]
         ]
       },
-      "hidden": false
+      "hidden": true
     }
   ],
   "animations": [
