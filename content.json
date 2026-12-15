@@ -101,6 +101,18 @@
             [
               "candy_wear",
               "Pero_candy_wear.webp"
+            ],
+            [
+              "Broom_fly",
+              "Pero_Broom_fly.webp"
+            ],
+            [
+              "Broom_recall_ride",
+              "Pero_Broom_recall_ride.gif"
+            ],
+            [
+              "Broom_idle",
+              "Broom_idle.gif"
             ]
           ],
           "cut": [
@@ -121,20 +133,8 @@
           "en": "Pero · Magic",
           "items": [
             [
-              "Broom_fly",
-              "Pero_Broom_fly.webp"
-            ],
-            [
-              "Broom_recall_ride",
-              "Pero_Broom_recall_ride.gif"
-            ],
-            [
               "use_Magic",
               "Pero_use_Magic.webp"
-            ],
-            [
-              "Broom_idle",
-              "Broom_idle.gif"
             ]
           ],
           "cut": [
