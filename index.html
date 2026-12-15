@@ -733,6 +733,18 @@ body.editing .is-hidden::before{content:"숨김 중 — 방문자에게는 안 �
 .bt-cut .btm{background:#0d0b10!important}
 .bt-cut .btm video{object-fit:cover}
 details.fold{display:none}body.editing details.fold{display:block}
+.tools .ti-ic{padding:0!important;border:none!important;border-radius:12px!important;font-size:inherit}
+.tools .ti-ic:not(.k){background:#1a1a1d!important;color:#fff!important}
+.tools .ti-ic.k{background:var(--pink,#f7c6d4)!important;color:#1a1a1d!important;box-shadow:inset 0 0 0 1.5px #1a1a1d}
+.tool-icons{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ti-ic{position:relative;width:46px;height:46px;border-radius:12px;background:#1a1a1d;color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.ti-ic svg{width:30px;height:30px;display:block}
+.ti-ic.k{background:var(--pink,#f7c6d4);color:#1a1a1d}
+.ti-ic em{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:600;background:#1a1a1d;color:#fff;padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.ti-ic:hover{transform:translateY(-2px)}.ti-ic:hover em{opacity:1}
+#profTools>span,#profTools .tadd{display:none}
+body.editing #profTools>span{display:inline-flex}body.editing #profTools .tadd{display:inline-block}
+body.editing .tool-icons{display:none}
 </style>
 </head>
 <body>
@@ -1282,6 +1294,19 @@ function syncMail(){ const m=profEmail(), su=encodeURIComponent("[포트폴리�
   const a=document.getElementById("mailBtn"); if(a) a.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}`;
   const n=document.getElementById("mailNaver"); if(n){ n.href="https://mail.naver.com/"; n.onclick=()=>{ try{ navigator.clipboard.writeText(m); toast("이메일 주소를 복사했어요 · 네이버 메일 '받는사람'에 붙여넣기(Ctrl+V) 해 주세요"); }catch{} }; }
   const ap=document.getElementById("mailApp"); if(ap) ap.href=`mailto:${m}?subject=${su}`; const t=document.getElementById("mailTxt"); if(t) t.textContent=m; }
+const TOOL_ICONS=[
+  [/spine/i,`<path fill="currentColor" d="M7.157 2.207c.066 2.004 1.454 3.117 4.221 3.55 2.345.368 4.46.181 5.151-1.829C17.874.01 14.681.985 11.915.55S7.051-1.013 7.157 2.207m.831 8.23c.257 1.497 1.652 2.355 3.786 2.297 2.135-.059 3.728-.892 3.949-2.507.409-2.988-1.946-1.832-4.08-1.774-2.136.059-4.161-.952-3.655 1.984m2.778 6.852c.424 1.117 1.587 1.589 3.159 1.253 1.569-.335 2.656-.856 2.568-2.129-.159-2.357-1.713-1.616-3.283-1.279-1.571.333-3.272-.039-2.444 2.155m1.348 5.221c.123.943.939 1.5 2.215 1.49 1.279-.011 2.248-.515 2.412-1.525.308-1.871-1.123-1.175-2.4-1.165-1.28.01-2.47-.65-2.227 1.2"/>`,.9],
+  [/unity/i,`<path fill="currentColor" d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/>`,.72],
+  [/photoshop|^ps$/i,`<text x="12" y="16.2" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Noto Sans KR,system-ui,sans-serif" letter-spacing="-.3">Ps</text>`,1],
+  [/clip/i,`<text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" font-family="Noto Sans KR,system-ui,sans-serif" letter-spacing="-.3">CSP</text>`,1],
+  [/3ds|max/i,`<text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" font-family="Noto Sans KR,system-ui,sans-serif" letter-spacing="-.3">3ds</text>`,1],
+  [/zbrush/i,`<text x="12" y="16.2" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Noto Sans KR,system-ui,sans-serif" letter-spacing="-.3">Zb</text>`,1]];
+function toolIcon(name){
+  const hit=TOOL_ICONS.find(([re])=>re.test(name));
+  if(hit){ const sc=hit[2], o=12*(1-sc); return `<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(${o} ${o}) scale(${sc})">${hit[1]}</g></svg>`; }
+  const ab=(name.replace(/[^A-Za-z0-9가-힣]/g,"").slice(0,2)||"?");
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" font-family="Noto Sans KR,system-ui,sans-serif"></text></svg>`.replace("></text>",">"+ab.replace(/[<&]/g,"")+"</text>");
+}
 function renderProfile(){
   const P=DATA.profile=Object.assign(JSON.parse(JSON.stringify(PROF0)),DATA.profile||{});
   document.querySelectorAll("[data-prof]").forEach(el=>{ const n=el.cloneNode(false); el.replaceWith(n); bindText(n,P,el.dataset.prof);
@@ -1295,6 +1320,9 @@ function renderProfile(){
     c.querySelector(".hl").onclick=()=>{ t[1]=t[1]?0:1; markDirty(); renderProfile(); };
     c.querySelector(".x").onclick=()=>{ P.tools.splice(i,1); markDirty(); renderProfile(); toast("툴을 지웠어요 · 저장하기를 눌러야 반영돼요"); };
     box.appendChild(c); });
+  const ic=document.createElement("div"); ic.className="tool-icons";
+  P.tools.forEach(t=>{ const d=document.createElement("span"); d.className="ti-ic"+(t[1]?" k":""); d.innerHTML=toolIcon(t[0]||"")+`<em></em>`; d.querySelector("em").textContent=t[0]; d.title=t[0]; d.setAttribute("aria-label",t[0]); ic.appendChild(d); });
+  box.prepend(ic);
   const add=document.createElement("button"); add.className="tadd"; add.type="button"; add.textContent="＋ 툴 추가";
   add.onclick=()=>{ P.tools.push(["새 툴",0]); markDirty(); renderProfile(); const ls=box.querySelectorAll(".tl"); const el=ls[ls.length-1]; if(el){ el.focus(); document.getSelection().selectAllChildren(el); } };
   box.appendChild(add);
