@@ -68,11 +68,11 @@
         "Jack_attack_blue_fall1.webp"
        ],
        [
-        "attack_blue_skill3",
+        "R2B_ground2",
         "Jack_R2B_ground2.webp"
        ],
        [
-        "attack_red_skill3",
+        "R2B_air1",
         "Jack_R2B_air1.webp"
        ]
       ]
@@ -143,10 +143,15 @@
        "hidden": true
       }
      ],
-     "story": {
-      "title": "스토리보드 · 페로 첫 등장",
-      "file": "Pero_storyboard.webp",
-      "note": "컷씬에 쓰일 페로 모션 리소스와 재생 순서를 정리한 스토리보드예요. 누르면 크게 볼 수 있어요."
+     "strip": {
+      "title": "스토리보드",
+      "wide": true,
+      "items": [
+       [
+        "페로 첫 등장 스토리보드",
+        "Pero_storyboard.webp"
+       ]
+      ]
      }
     },
     {
@@ -207,11 +212,11 @@
       "wide": true,
       "items": [
        [
-        "아라크네 스토리보드",
+        "아라크네 스토리보드 1",
         "아라크네 컷씬01_카메라경로.png"
        ],
        [
-        "컷씬 대사 및 리소스 사용처",
+        "아라크네 스토리보드 2",
         "아라크네 컷씬02_대사 및 리소스 사용처 정리.png"
        ]
       ]
@@ -347,7 +352,7 @@
    "dir": "devi-rush",
    "reel": "ADHO-DEVI_RUSH_플레이영상(브금x).mp4",
    "pre": {
-    "title": "기타 작업물",
+    "title": "원화 / 테스트용 이펙트",
     "items": [
      [
       "1Stage Elite monster",
