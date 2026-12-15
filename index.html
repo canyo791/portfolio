@@ -724,6 +724,15 @@ body.editing .is-hidden::before{content:"숨김 중 — 방문자에게는 안 �
 .cut-tabs button:hover{border-color:rgba(255,255,255,.4)}
 .cut-tabs button.on{background:#f5a25a;border-color:#f5a25a;color:#1a1621;font-weight:700}.cut-tabs button.on b{opacity:.8}
 .theme-project-vs .cut-tabs button{border-color:rgba(33,58,114,.25)}
+.bstage.is-cut{background:#0d0b10}
+.bstage.is-cut>video{top:56px;bottom:16px;left:16px;width:calc(100% - 32px)!important;height:calc(100% - 72px)!important;object-fit:contain}
+.bnote{font-size:12.5px;line-height:1.5;padding:0 18px 14px;opacity:.7;color:#1a1621}
+.board.cut-on .bmain{background:#0d0b10}.board.cut-on .bnote{color:#f3ede6}
+.btm{position:relative}
+.cutmark{position:absolute;left:6px;top:6px;font-style:normal;font-size:10.5px;font-weight:700;background:#f5a25a;color:#1a1621;border-radius:999px;padding:2px 7px;line-height:1.4}
+.bt-cut .btm{background:#0d0b10!important}
+.bt-cut .btm video{object-fit:cover}
+details.fold{display:none}body.editing details.fold{display:block}
 </style>
 </head>
 <body>
@@ -1202,21 +1211,27 @@ function addCard(arr, dir){
 }
 const SEL=new WeakMap(), FOLD=new WeakSet();
 function board(gr,dir,ttl){
-  const items=gr.items.filter(it=>[].concat(it[1]).some(Boolean));
-  let cur=items.includes(SEL.get(gr))?SEL.get(gr):items[0];
+  const cuts=gr.cut?[].concat(gr.cut).filter(c=>c.file):[];
+  const keyOf=it=>[].concat(it[1]).join("|");
+  const items=[...cuts.map(c=>{ const it=[c.title||"컷씬",c.file]; it.cut=c; return it; }), ...gr.items.filter(it=>[].concat(it[1]).some(Boolean))];
+  let cur=items.find(it=>keyOf(it)===SEL.get(gr))||items[0];
   const b=document.createElement("div"); b.className="board";
-  b.innerHTML=`<div class="bmain"><span class="bbadge"></span><button class="btn sm dark zoombtn">크게 보기 ↗</button><div class="bstage"></div></div>
+  b.innerHTML=`<div class="bmain"><span class="bbadge"></span><button class="btn sm dark zoombtn">크게 보기 ↗</button><div class="bstage"></div><div class="bnote" hidden></div></div>
    <div class="bside"><div class="btitle">Spine Motion</div><div class="btiles"></div></div>`;
-  const stage=b.querySelector(".bstage"), badge=b.querySelector(".bbadge"), tiles=b.querySelector(".btiles");
+  const stage=b.querySelector(".bstage"), badge=b.querySelector(".bbadge"), tiles=b.querySelector(".btiles"), note=b.querySelector(".bnote");
   b.querySelector(".btitle").textContent=ttl||"Motion";
-  const show=()=>{ stage.innerHTML=""; [].concat(cur[1]).filter(Boolean).forEach(f=>{ const m=mediaFor(dir,f,false); if(m.tagName==="IMG") m.loading="eager"; stage.appendChild(m); });
-    badge.textContent="● "+cur[0]; tiles.querySelectorAll(".bt").forEach((t,i)=>t.classList.toggle("on",items[i]===cur)); };
-  items.forEach(it=>{ const t=document.createElement("button"); t.className="bt"; t.type="button";
+  const show=()=>{ stage.innerHTML=""; stage.classList.toggle("is-cut",!!cur.cut); b.classList.toggle("cut-on",!!cur.cut);
+    if(cur.cut){ const v=mediaFor(dir,cur.cut.file,true); if(v.tagName==="VIDEO"){ v.muted=true; v.loop=true; v.autoplay=true; io.observe(v); } stage.appendChild(v);
+      const n=(cur.cut.notes||[]).filter(Boolean); note.hidden=!n.length; note.textContent=n.join("  ·  "); }
+    else { note.hidden=true; [].concat(cur[1]).filter(Boolean).forEach(f=>{ const m=mediaFor(dir,f,false); if(m.tagName==="IMG") m.loading="eager"; stage.appendChild(m); }); }
+    badge.textContent=(cur.cut?"▶ ":"● ")+cur[0]; tiles.querySelectorAll(".bt").forEach((t,i)=>t.classList.toggle("on",items[i]===cur)); };
+  items.forEach(it=>{ const t=document.createElement("button"); t.className="bt"+(it.cut?" bt-cut":""); t.type="button";
     const m=document.createElement("span"); m.className="btm"; m.appendChild(mediaFor(dir,[].concat(it[1]).filter(Boolean)[0],false));
+    if(it.cut) m.insertAdjacentHTML("beforeend",`<i class="cutmark">▶ 컷씬</i>`);
     const l=document.createElement("span"); l.className="btl"; l.textContent=it[0];
-    t.append(m,l); t.onclick=()=>{ cur=it; SEL.set(gr,it); show(); }; tiles.appendChild(t); });
-  const idx=CARDS.push({label:()=>cur[0], dir, files:()=>[].concat(cur[1]).filter(Boolean)})-1;
-  b.querySelector(".zoombtn").onclick=()=>openLB(idx);
+    t.append(m,l); t.onclick=()=>{ cur=it; SEL.set(gr,keyOf(it)); show(); }; tiles.appendChild(t); });
+  const idx=CARDS.push({label:()=>cur[0], dir, files:()=>[].concat(cur[1]).filter(Boolean), get reel(){ return !!cur.cut; }})-1;
+  b.querySelector(".zoombtn").onclick=()=>{ const v=stage.querySelector("video"); if(v) v.pause(); openLB(idx); };
   show(); return b;
 }
 function grid(arr,dir,lg){ const g=document.createElement("div"); g.className="grid"+(lg?" lg":""); arr.forEach((_,i)=>g.appendChild(card(arr,i,dir))); g.appendChild(addCard(arr,dir)); return g; }
@@ -1361,19 +1376,9 @@ function render(){
       const g=document.createElement("div"); g.className="group";
       const n=gr.items.length+(gr.sub?gr.sub.items.length:0);
       g.innerHTML=`<div class="ghead"><h4>${E(gr,"ko")}</h4>${E(gr,"en","span","en")}<span class="rule"></span><span class="ct">${n} motions</span></div>`+(gr.note!==undefined?E(gr,"note","p","note"):"");
-      const useBoard=gr.items.filter(it=>[].concat(it[1]).some(Boolean)).length>=2;
+      const useBoard=gr.items.filter(it=>[].concat(it[1]).some(Boolean)).length+(gr.cut?[].concat(gr.cut).length:0)>=2;
       let host=g;
-      if(gr.cut){ const cuts=[].concat(gr.cut); cuts.forEach(c=>c.notes=c.notes||[]);
-        const cw=document.createElement("div"); cw.className="cutscene"; g.appendChild(cw);
-        const showCut=k=>{ cw.innerHTML=""; const c=cuts[k];
-          const rl=reel(c,"file",p.dir,c.title||"컷씬"); cw.appendChild(rl);
-          const v=rl.querySelector("video"); if(v){ v.muted=true; v.loop=true; v.autoplay=true; io.observe(v); }
-          const info=document.createElement("div"); info.className="cut-info";
-          const tabs=cuts.length>1?`<div class="cut-tabs">${cuts.map((x,j)=>`<button type="button" class="${j===k?"on":""}" data-k="${j}"><b>${String(j+1).padStart(2,"0")}</b><span></span></button>`).join("")}</div>`:"";
-          info.innerHTML=`<div class="cut-k">CUTSCENE${cuts.length>1?` · ${k+1} / ${cuts.length}`:""}</div>${tabs}<h5>${E(c,"title")}</h5>${c.desc!==undefined?E(c,"desc","p","cut-d"):""}<ul class="cut-notes">${c.notes.map((_,i)=>E(c.notes,i,"li")).join("")}</ul><p class="cut-tip">소리를 들으려면 영상의 🔈 버튼을 눌러 주세요</p>`;
-          info.querySelectorAll(".cut-tabs button").forEach(b=>{ b.querySelector("span").textContent=cuts[+b.dataset.k].title||"컷씬"; b.onclick=()=>{ CUTK.set(gr,+b.dataset.k); showCut(+b.dataset.k); }; });
-          cw.appendChild(info); hydrate(cw); };
-        showCut(Math.min(CUTK.get(gr)||0,cuts.length-1)); }
+
       if(useBoard){ g.appendChild(board(gr,p.dir,p.parts.includes("Spine")?"Spine Motion":p.parts.includes("Sprite")?"Sprite Motion":"Motion"));
         const dt=document.createElement("details"); dt.className="fold"; dt.open=editing||FOLD.has(gr);
         dt.innerHTML=`<summary><span class="tw">▸</span> 개별 모션 펼쳐 보기 (${n})<b>하나씩 크게 보기</b></summary>`;
@@ -1536,7 +1541,7 @@ bulk.onchange=async()=>{
   const index=new Map(); // name(lower) -> [dir]
   const reg=(dir,f)=>{ if(!f) return; const k=nfc(f).toLowerCase(); (index.get(k)||index.set(k,[]).get(k)).push(dir); };
   const walk=(arr,dir)=>arr.forEach(([,f])=>(Array.isArray(f)?f:[f]).forEach(x=>reg(dir,x)));
-  DATA.projects.forEach(p=>{ if(p.reel) reg(p.dir,p.reel); if(p.pre) walk(p.pre.items,p.dir); p.groups.forEach(g=>{ walk(g.items,p.dir); if(g.sub) walk(g.sub.items,p.dir); if(g.strip) walk(g.strip.items,p.dir); }); });
+  DATA.projects.forEach(p=>{ if(p.reel) reg(p.dir,p.reel); if(p.pre) walk(p.pre.items,p.dir); p.groups.forEach(g=>{ walk(g.items,p.dir); if(g.sub) walk(g.sub.items,p.dir); if(g.strip) walk(g.strip.items,p.dir); if(g.cut) [].concat(g.cut).forEach(c=>{ if(c.file) reg(p.dir,c.file); }); }); });
   DATA.animations.forEach(w=>{ reg("animation",w.file); if(w.extra) reg("animation",w.extra.file); });
   let ok=0; const miss=[];
   for(let i=0;i<files.length;i++){ const f=files[i]; if(!accept(f)) continue; const dirs=index.get(nfc(f.name).toLowerCase()); if(!dirs){ miss.push(f.name); continue; }
