@@ -1356,12 +1356,12 @@ function render(){
       g.innerHTML=`<div class="ghead"><h4>${E(gr,"ko")}</h4>${E(gr,"en","span","en")}<span class="rule"></span><span class="ct">${n} motions</span></div>`+(gr.note!==undefined?E(gr,"note","p","note"):"");
       const useBoard=gr.items.filter(it=>[].concat(it[1]).some(Boolean)).length>=2;
       let host=g;
-      if(gr.cut){ const c=gr.cut; c.notes=c.notes||[]; const cw=document.createElement("div"); cw.className="cutscene";
+      if(gr.cut) [].concat(gr.cut).forEach(c=>{ c.notes=c.notes||[]; const cw=document.createElement("div"); cw.className="cutscene";
         const rl=reel(c,"file",p.dir,c.title||"컷씬"); cw.appendChild(rl);
         const v=rl.querySelector("video"); if(v){ v.muted=true; v.loop=true; v.autoplay=true; io.observe(v); }
         const info=document.createElement("div"); info.className="cut-info";
         info.innerHTML=`<div class="cut-k">CUTSCENE</div><h5>${E(c,"title")}</h5>${c.desc!==undefined?E(c,"desc","p","cut-d"):""}<ul class="cut-notes">${c.notes.map((_,i)=>E(c.notes,i,"li")).join("")}</ul><p class="cut-tip">소리를 들으려면 영상의 🔈 버튼을 눌러 주세요</p>`;
-        cw.appendChild(info); g.appendChild(cw); }
+        cw.appendChild(info); g.appendChild(cw); });
       if(useBoard){ g.appendChild(board(gr,p.dir,p.parts.includes("Spine")?"Spine Motion":p.parts.includes("Sprite")?"Sprite Motion":"Motion"));
         const dt=document.createElement("details"); dt.className="fold"; dt.open=editing||FOLD.has(gr);
         dt.innerHTML=`<summary><span class="tw">▸</span> 개별 모션 펼쳐 보기 (${n})<b>하나씩 크게 보기</b></summary>`;
