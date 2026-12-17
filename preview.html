@@ -1422,7 +1422,7 @@ function render(){
     const right=s.querySelector(".right"); let preDone=false;
     if(p.reel===undefined&&!p.youtube) p.reel="";
     if(p.reelHidden&&!editing){ s.classList.add("no-reel"); }
-    else if(p.youtube||p.reel!==undefined){ right.appendChild(reel(p,"reel",p.dir,`${p.title} · 플레이 영상`)); if(p.reelHidden) right.classList.add("sec-hidden"); }
+    else if(p.youtube||p.reel!==undefined){ const rl=reel(p,"reel",p.dir,`${p.title} · 플레이 영상`); right.appendChild(rl); { const v=rl.querySelector("video"); if(v){ v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; io.observe(v); } } if(p.reelHidden) right.classList.add("sec-hidden"); }
     else if(p.pre){ right.insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:0">${E(p.pre,"title")}</div>`); right.appendChild(strip(p.pre.items,p.dir)); preDone=true; }
     p.groups.forEach(gr=>{
       const g=document.createElement("div"); g.className="group";
