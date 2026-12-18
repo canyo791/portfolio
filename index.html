@@ -764,6 +764,8 @@ body.editing .tool-icons{display:none}
 .hfeat .pw-ov b::before{content:"";display:inline-block;width:4px;height:.9em;border-radius:2px;background:var(--pwc,#fff);margin-right:8px;vertical-align:-1px}
 .hfeat .pw-cap{visibility:hidden}
 @media(max-width:860px){.hfeat .pw-cap{display:none}}
+.bt-sep{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.65;margin:10px 0 -2px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+.theme-project-vs .bt-sep{border-top-color:rgba(33,58,114,.2)}
 </style>
 </head>
 <body>
@@ -1244,7 +1246,8 @@ const SEL=new WeakMap(), FOLD=new WeakSet();
 function board(gr,dir,ttl){
   const cuts=gr.cut?[].concat(gr.cut).filter(c=>c.file&&!c.hidden):[];
   const keyOf=it=>[].concat(it[1]).join("|");
-  const items=[...cuts.map(c=>{ const it=[c.title||"컷씬",c.file]; it.cut=c; return it; }), ...gr.items.filter(it=>[].concat(it[1]).some(Boolean))];
+  const olds=(gr.sub&&!gr.sub.hidden?gr.sub.items:[]).filter(it=>[].concat(it[1]).some(Boolean)).map(it=>{ const o=[it[0],it[1]]; o.old=true; return o; });
+  const items=[...cuts.map(c=>{ const it=[c.title||"컷씬",c.file]; it.cut=c; return it; }), ...gr.items.filter(it=>[].concat(it[1]).some(Boolean)), ...olds];
   let cur=items.find(it=>keyOf(it)===SEL.get(gr))||items[0];
   const b=document.createElement("div"); b.className="board";
   b.innerHTML=`<div class="bmain"><span class="bbadge"></span><button class="btn sm dark zoombtn">크게 보기 ↗</button><div class="bstage"></div><div class="bnote" hidden></div></div>
@@ -1255,8 +1258,10 @@ function board(gr,dir,ttl){
     if(cur.cut){ const v=mediaFor(dir,cur.cut.file,true); if(v.tagName==="VIDEO"){ v.muted=true; v.loop=true; v.autoplay=true; io.observe(v); } stage.appendChild(v);
       const n=(cur.cut.notes||[]).filter(Boolean); note.hidden=!n.length; note.textContent=n.join("  ·  "); }
     else { note.hidden=true; [].concat(cur[1]).filter(Boolean).forEach(f=>{ const m=mediaFor(dir,f,false); if(m.tagName==="IMG") m.loading="eager"; stage.appendChild(m); }); }
-    badge.textContent=(cur.cut?"▶ ":"● ")+cur[0]; tiles.querySelectorAll(".bt").forEach((t,i)=>t.classList.toggle("on",items[i]===cur)); };
-  items.forEach(it=>{ const t=document.createElement("button"); t.className="bt"+(it.cut?" bt-cut":""); t.type="button";
+    badge.textContent=(cur.cut?"▶ ":"● ")+cur[0]+(cur.old?" · 이전 버전":""); tiles.querySelectorAll(".bt").forEach((t,i)=>t.classList.toggle("on",items[i]===cur)); };
+  let oldHead=false;
+  items.forEach(it=>{ if(it.old&&!oldHead){ oldHead=true; const h=document.createElement("div"); h.className="bt-sep"; h.textContent=gr.sub.title||"이전 버전"; tiles.appendChild(h); }
+    const t=document.createElement("button"); t.className="bt"+(it.cut?" bt-cut":"")+(it.old?" bt-old":""); t.type="button";
     const m=document.createElement("span"); m.className="btm"; m.appendChild(mediaFor(dir,[].concat(it[1]).filter(Boolean)[0],false));
     if(it.cut) m.insertAdjacentHTML("beforeend",`<i class="cutmark">▶ 컷씬</i>`);
     const l=document.createElement("span"); l.className="btl"; l.textContent=it[0];
