@@ -24,6 +24,43 @@
       "reel": "Hallow_Stone_play.mp4",
       "groups": [
         {
+          "ko": "화면 전환 · 로딩화면",
+          "en": "Transition / Loading",
+          "lg": true,
+          "items": [
+            [
+              "Loading 1",
+              "loading1.gif"
+            ],
+            [
+              "Loading 2",
+              "loading2.gif"
+            ],
+            [
+              "Transition1",
+              "Transition1.gif"
+            ]
+          ],
+          "strip": {
+            "title": "스토리보드",
+            "wide": true,
+            "items": [
+              [
+                "화면전환 1",
+                "화면전환1.png"
+              ],
+              [
+                "로딩화면 1",
+                "로딩화면1.png"
+              ],
+              [
+                "로딩화면 2",
+                "로딩화면2.png"
+              ]
+            ]
+          }
+        },
+        {
           "ko": "플레이어",
           "en": "Jack",
           "items": [
@@ -289,43 +326,6 @@
               "Shadow_idle2.webp"
             ]
           ]
-        },
-        {
-          "ko": "화면 전환 · 로딩화면",
-          "en": "Transition / Loading",
-          "lg": true,
-          "items": [
-            [
-              "Loading 1",
-              "loading1.gif"
-            ],
-            [
-              "Loading 2",
-              "loading2.gif"
-            ],
-            [
-              "Transition1",
-              "Transition1.gif"
-            ]
-          ],
-          "strip": {
-            "title": "스토리보드",
-            "wide": true,
-            "items": [
-              [
-                "화면전환 1",
-                "화면전환1.png"
-              ],
-              [
-                "로딩화면 1",
-                "로딩화면1.png"
-              ],
-              [
-                "로딩화면 2",
-                "로딩화면2.png"
-              ]
-            ]
-          }
         }
       ],
       "awards": [
