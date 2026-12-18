@@ -29,16 +29,16 @@
           "lg": true,
           "items": [
             [
-              "Loading 1",
-              "loading1.gif"
-            ],
-            [
-              "Loading 2",
+              "Loading",
               "loading2.gif"
             ],
             [
               "Transition1",
               "Transition1.gif"
+            ],
+            [
+              "Loading (old ver.)",
+              "loading1.gif"
             ]
           ],
           "strip": {
