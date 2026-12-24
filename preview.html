@@ -767,6 +767,13 @@ body.editing .tool-icons{display:none}
 .bt-sep{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.65;margin:10px 0 -2px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
 .theme-project-vs .bt-sep{border-top-color:rgba(33,58,114,.2)}
 </style>
+<script>
+/* test page (preview.html): banner, no editing, hidden from search */
+if(/preview\.html$/i.test(location.pathname)){
+  document.head.insertAdjacentHTML("beforeend",'<meta name="robots" content="noindex,nofollow"><style>#manage{display:none!important}.testbar{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:9999;background:#ff3d79;color:#fff;font:600 13px/1.4 "Noto Sans KR",sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(0,0,0,.5);pointer-events:none}</style>');
+  document.addEventListener("DOMContentLoaded",()=>document.body.insertAdjacentHTML("beforeend",'<div class="testbar">🧪 디자인 테스트 페이지 · 실제 홈페이지에는 아직 반영 안 됨</div>'));
+}
+</script>
 </head>
 <body>
 
