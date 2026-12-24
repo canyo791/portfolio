@@ -792,6 +792,12 @@ body.collage .theme-devi-rush .tbg{background-color:#16070e!important;background
 body.collage .theme-hallow-stone .phead h3>.ed:first-child{font-family:"UnifrakturMaguntia","Noto Serif KR",serif;font-weight:400;letter-spacing:.01em!important;font-size:1.18em;color:#f1e4c2}
 body.collage .theme-devi-rush .phead h3>.ed:first-child{font-family:"Cinzel Decorative","Noto Serif KR",serif;font-weight:700;letter-spacing:.02em!important;font-size:.9em;color:#ffd9e5;text-shadow:0 0 18px rgba(255,61,121,.55)}
 @media(max-width:860px){.clgp .gcorner{transform-origin:center;scale:.6}}
+.clgp .photo{position:absolute;line-height:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.clgp .photo img{width:100%;height:auto;display:block}
+body.collage .theme-hallow-stone .phead>.right,body.collage .theme-devi-rush .phead>.right{position:relative}
+body.collage .theme-hallow-stone .phead>.right::before,body.collage .theme-devi-rush .phead>.right::before{content:"";position:absolute;inset:-26px;border:36px solid transparent;border-image:url(media/collage/hs_frame1.webp) 92 stretch;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+body.collage .theme-devi-rush .phead>.right::before{border-image-source:url(media/collage/dr_frame1.webp)}
+@media(max-width:860px){.clgp .photo{opacity:.5}body.collage .phead>.right::before{inset:-18px;border-width:26px}}
 </style>
 <script>
 /* test page (preview.html): banner, no editing, hidden from search */
@@ -1041,7 +1047,8 @@ function centerize(root){
 }
 new MutationObserver(()=>{ cancelAnimationFrame(centerize._r); centerize._r=requestAnimationFrame(()=>centerize(document)); }).observe(document.body,{childList:true,subtree:true});
 
-/* ---------- collage decoration (home) ---------- */
+/* ---------- collage decoration ---------- */
+/* photo cut-outs (media/collage/hs_*, dr_*): The Metropolitan Museum of Art Open Access (CC0), via Wikimedia Commons — keys, candelabra, padlock, mirror, frame */
 function tornPath(jag,seed){ let r=seed||7; const rnd=()=>{ r=(r*9301+49297)%233280; return r/233280; };
   const pts=[]; const n=26;
   for(let i=0;i<=n;i++) pts.push(`${(i/n*100).toFixed(1)}% ${(rnd()*jag).toFixed(1)}%`);
@@ -1070,18 +1077,17 @@ const COLLAGE={
   home:{ dots:"#e0263f", papers:[["-40px","58%","170px","160px",-8,"news"],["calc(100% - 210px)","-50px","260px","110px",6]],
     deco:[["halftone",{left:"38%",top:"8%",width:"220px",height:"220px"}],["svg","burst",{left:"46%",bottom:"6%"},90,"#ff5a1f",-12],["svg","bat",{left:"33%",top:"6%"},70,null,-10],["svg","bat",{left:"58%",top:"3%"},46,null,12],["svg","bat",{left:"88%",top:"72%"},40,null,-14]],
     stk:[["devi_idle",430,{left:"34%",top:"13%"},-3,"big"],["bat_idle",150,{left:"48%",top:"3%"},8],["pero_idle",170,{left:"31%",bottom:"3%"},-6],["painter_idle",210,{left:"53%",bottom:"2%"},5,"big"],["cat_idle",56,{right:"5%",top:"11%"},4]] },
-  "hallow-stone":{ gothic:"#e2cf9c", dots:"#7b5cd6", papers:[["calc(100% - 330px)","40px","300px","110px",5],["-30px","600px","180px","150px",-7]],
-    deco:[["svg","moon",{right:"6%",top:"110px"},120,"#f3e6c8",0],["svg","candle",{left:"62px",top:"190px"},24,"#ff9a3d",0],["svg","candle",{left:"94px",top:"214px"},18,"#ff9a3d",0],
-      ["svg","spark",{left:"44%",top:"66px"},46,"#ff9a3d",0],["svg","spark",{left:"41.5%",top:"112px"},20,"#e2cf9c",0],["svg","spark",{right:"10%",top:"64px"},26,"#e2cf9c",0],["svg","spark",{left:"44%",top:"500px"},32,"#c9b0ff",0],
-      ["svg","cross",{left:"6%",top:"420px"},22,"rgba(226,207,156,.55)",-6],["svg","harle",{left:"154px",top:"452px"},240,"rgba(226,207,156,.5)",0],
-      ["svg","bat",{left:"40%",top:"40px"},60,null,-8],["svg","bat",{right:"30%",top:"200px"},44,null,10],["svg","bat",{left:"12%",top:"540px"},36,null,-14]],
-    stk:[["pero_idle",200,{left:"2%",top:"590px"},-5],["arachne_idle",210,{right:"1%",top:"760px"},6,"big"],["cat_idle",60,{right:"23%",top:"24px"},-4],["recorder_idle",140,{left:"44%",top:"560px"},4,"big"]] },
-  "devi-rush":{ gothic:"#ff9dbb", dots:"#ff3d79", papers:[["calc(100% - 300px)","30px","280px","120px",-6],["-40px","420px","170px","110px",7]],
-    deco:[["svg","harle",{left:"440px",top:"96px"},200,"#ff3d79",0],["svg","heart",{right:"24%",top:"40px"},70,"#ff3d79",-12],["svg","heart",{left:"4%",top:"150px"},40,"#ffd1df",10],
-      ["svg","cross",{left:"47%",top:"170px"},30,"#ff9dbb",8],["svg","candle",{left:"70px",top:"230px"},22,"#ff5d8f",0],
-      ["svg","spark",{right:"4%",top:"530px"},60,"#ffd1df",0],["svg","spark",{right:"7.5%",top:"600px"},22,"#ff3d79",0],["svg","spark",{left:"42%",top:"60px"},30,"#ffd1df",0],["svg","spark",{left:"33%",top:"300px"},20,"#ff3d79",0],
-      ["svg","bat",{left:"46%",top:"60px"},56,null,6]],
-    stk:[["devi_idle",250,{left:"0",top:"600px"},-4,"big"],["bat_idle",120,{right:"2%",top:"150px"},8],["rabbit_idle",170,{right:"2%",top:"760px"},5,"big"]] },
+  "hallow-stone":{ gothic:"#e2cf9c", dots:"#7b5cd6", papers:[["-30px","600px","180px","150px",-7]],
+    deco:[["img","hs_moon",{right:"2.5%",top:"36px"},170,-8],["img","hs_key2",{left:"610px",top:"14px"},330,-9],["img","hs_key3",{left:"62px",top:"150px"},56,14],
+      ["img","hs_candel1",{right:"-24px",top:"520px"},180,4],["img","hs_padlock",{left:"8px",top:"400px"},118,-10],["img","hs_key1",{left:"960px",top:"482px"},210,-4],
+      ["svg","spark",{left:"44%",top:"200px"},30,"#ff9a3d",0],["svg","spark",{right:"13%",top:"40px"},22,"#e2cf9c",0],["svg","spark",{left:"44%",top:"500px"},26,"#c9b0ff",0],
+      ["svg","bat",{left:"30%",top:"36px"},50,null,-8],["svg","bat",{right:"8%",top:"250px"},40,null,10]],
+    stk:[["pero_idle",200,{left:"2%",top:"590px"},-5],["arachne_idle",210,{right:"1%",top:"760px"},6,"big"],["cat_idle",60,{right:"7%",top:"175px"},-4],["recorder_idle",140,{left:"44%",top:"560px"},4,"big"]] },
+  "devi-rush":{ gothic:"#ff9dbb", dots:"#ff3d79", papers:[],
+    deco:[["img","dr_candel2",{left:"-14px",top:"120px"},170,-3],["img","dr_key1",{left:"470px",top:"40px"},230,-14],["img","dr_padlock",{right:"1%",top:"520px"},110,8],["img","dr_key3",{right:"5%",top:"60px"},44,-20],["img","dr_key2",{left:"-30px",top:"430px"},200,-8],
+      ["svg","heart",{right:"24%",top:"30px"},60,"#ff3d79",-12],["svg","heart",{left:"40%",top:"230px"},30,"#ffd1df",10],
+      ["svg","spark",{right:"4%",top:"530px"},50,"#ffd1df",0],["svg","spark",{left:"42%",top:"150px"},24,"#ff3d79",0],["svg","bat",{left:"36%",top:"70px"},46,null,6]],
+    stk:[["devi_idle",250,{left:"0",top:"600px"},-4,"big"],["bat_idle",110,{right:"1%",top:"170px"},8],["rabbit_idle",170,{right:"2%",top:"760px"},5,"big"]] },
   "project-vs":{ light:1, dots:"#35b7e5", papers:[["calc(100% - 320px)","30px","300px","110px",4,"news"],["-30px","470px","260px","110px",-6]],
     deco:[["svg","splat",{right:"20%",top:"20px"},120,"#ffcf3d",0],["svg","splat",{left:"36%",top:"500px"},90,"#35b7e5",20],["svg","splat",{right:"4%",top:"420px"},80,"#ff5d8f",-10],["svg","star",{left:"44%",top:"40px"},50,"#213a72",12],["halftone",{right:"30%",top:"180px",width:"160px",height:"160px"}]],
     stk:[["painter_idle",230,{right:"3%",top:"120px"},4,"big"],["painter_attack",190,{left:"1%",top:"540px"},-5,"big"]] }
@@ -1094,7 +1100,8 @@ function buildCollage(host,key){
   const add=(cls,css,html)=>{ const e=document.createElement("div"); e.className=cls; Object.assign(e.style,css); if(html) e.innerHTML=html; c.appendChild(e); return e; };
   T.papers.forEach(([l,t,w,h,r,news],i)=>{ add("paper",{left:l,top:t,width:w,height:h,transform:`rotate(${r}deg)`,clipPath:tornPath(6,i*7+3)});
     if(news) add("news",{left:l,top:t,width:w,height:h,transform:`rotate(${r}deg)`},"2D ANIMATOR · SPINE · SPRITE · MOTION · PORTFOLIO 2026 · ".repeat(8)); });
-  T.deco.forEach(d=>{ if(d[0]==="halftone"){ const e=add("halftone",d[1]); e.style.backgroundImage=`radial-gradient(circle,${T.dots} 2px,transparent 2.6px)`; }
+  T.deco.forEach(d=>{ if(d[0]==="img"){ const e=add("photo",Object.assign({width:d[3]+"px",transform:`rotate(${d[4]||0}deg)`},d[2])); const im=new Image(); im.src=`media/collage/${d[1]}.webp`; im.alt=""; e.appendChild(im); return; }
+    if(d[0]==="halftone"){ const e=add("halftone",d[1]); e.style.backgroundImage=`radial-gradient(circle,${T.dots} 2px,transparent 2.6px)`; }
     else add("svgd",Object.assign({transform:`rotate(${d[5]||0}deg)`},d[2]),SVGS[d[1]](d[3],d[4])); });
   if(T.gothic){ const g=T.gothic; c.style.setProperty("--goth",g); add("gframe",{});
     [["left","top",""],["right","top","scaleX(-1)"],["left","bottom","scaleY(-1)"],["right","bottom","scale(-1,-1)"]].forEach(([x,y,tf])=>add("gcorner",{[x]:"14px",[y]:"14px",transform:tf},SVGS.corner(150,g))); }
