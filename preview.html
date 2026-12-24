@@ -6,7 +6,7 @@
 <title>윤혜민 · 2D Animator Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500&family=Noto+Sans+KR:wght@400;500;700&family=Gaegu:wght@700&family=UnifrakturMaguntia&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500&family=Noto+Sans+KR:wght@400;500;700&family=Gaegu:wght@700&family=UnifrakturMaguntia&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,500&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --pink:#f6d9e1; --pink-2:#efbccb; --pink-ink:#b4566f; --paper2:#fbf9f9;
@@ -788,16 +788,41 @@ body.collage .theme-project-vs .tbg{--pdot:#35b7e5;background-color:#f6efe2!impo
 .clgp .gframe::after{content:"";position:absolute;inset:9px;border:1px solid var(--goth);opacity:.6}
 .clgp .gcorner{position:absolute;line-height:0;opacity:.9}
 body.collage .theme-hallow-stone .tbg{background-color:#100c16!important;background-image:radial-gradient(ellipse 50% 40% at 85% 0%,rgba(140,100,220,.28),transparent 70%),radial-gradient(ellipse 40% 30% at 0% 100%,rgba(255,140,60,.12),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 0L44 22 22 44 0 22z' fill='none' stroke='%23b49be8' stroke-opacity='.14'/%3E%3Ccircle cx='22' cy='0' r='1.4' fill='%23e2cf9c' fill-opacity='.35'/%3E%3C/svg%3E")!important;background-size:auto,auto,44px 44px!important}
-body.collage .theme-devi-rush .tbg{background-color:#16070e!important;background-image:radial-gradient(ellipse 50% 40% at 15% 0%,rgba(255,61,121,.22),transparent 70%),radial-gradient(ellipse 40% 30% at 100% 100%,rgba(255,61,121,.14),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 0L44 22 22 44 0 22z' fill='none' stroke='%23ff6d97' stroke-opacity='.15'/%3E%3Ccircle cx='22' cy='0' r='1.4' fill='%23ffd1df' fill-opacity='.4'/%3E%3C/svg%3E")!important;background-size:auto,auto,44px 44px!important}
 body.collage .theme-hallow-stone .phead h3>.ed:first-child{font-family:"UnifrakturMaguntia","Noto Serif KR",serif;font-weight:400;letter-spacing:.01em!important;font-size:1.18em;color:#f1e4c2}
-body.collage .theme-devi-rush .phead h3>.ed:first-child{font-family:"Cinzel Decorative","Noto Serif KR",serif;font-weight:700;letter-spacing:.02em!important;font-size:.9em;color:#ffd9e5;text-shadow:0 0 18px rgba(255,61,121,.55)}
 @media(max-width:860px){.clgp .gcorner{transform-origin:center;scale:.6}}
 .clgp .photo{position:absolute;line-height:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
 .clgp .photo img{width:100%;height:auto;display:block}
 body.collage .theme-hallow-stone .phead>.right,body.collage .theme-devi-rush .phead>.right{position:relative}
 body.collage .theme-hallow-stone .phead>.right::before,body.collage .theme-devi-rush .phead>.right::before{content:"";position:absolute;inset:-26px;border:36px solid transparent;border-image:url(media/collage/hs_frame1.webp) 92 stretch;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
-body.collage .theme-devi-rush .phead>.right::before{border-image-source:url(media/collage/dr_frame1.webp)}
+body.collage .theme-devi-rush .phead>.right::before{border-image-source:url(media/collage/dv_frame.webp)}
 @media(max-width:860px){.clgp .photo{opacity:.5}body.collage .phead>.right::before{inset:-18px;border-width:26px}}
+
+/* ---- Devi Rush : crimson / dusty pink / cream / gold (collage test) ---- */
+body.collage .theme-devi-rush{color:#f3e6d8}
+body.collage .theme-devi-rush .tbg{background-color:#1a070c!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .8 0 0 0 0 .85 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 55% 45% at 80% 8%,rgba(158,27,50,.45),transparent 70%),radial-gradient(ellipse 45% 40% at 0% 60%,rgba(110,16,34,.35),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 9px)!important;background-size:240px 240px,auto,auto,auto!important}
+body.collage .theme-devi-rush .phead h3>.ed:first-child{font-family:"Pinyon Script","Cormorant Garamond",serif;font-weight:400;letter-spacing:0!important;font-size:1.45em;line-height:1.1;color:#f3d9de;text-shadow:0 2px 0 #4a0d18,0 0 22px rgba(158,27,50,.6)}
+body.collage .theme-devi-rush .team,body.collage .theme-devi-rush .facts .row b,body.collage .theme-devi-rush .ghead .en{color:#e3a3b1}
+body.collage .theme-devi-rush .status{color:#c9a86a;border-color:#c9a86a}
+body.collage .theme-devi-rush .chips span{border-color:rgba(243,230,216,.5)}
+body.collage .theme-devi-rush .chips span.hl{background:#9e1b32;border-color:#9e1b32;color:#f3e6d8}
+body.collage .theme-devi-rush .events li::before,body.collage .theme-devi-rush .sub::before{color:#c9a86a}
+body.collage .theme-devi-rush .btn{color:#f3e6d8;border-color:rgba(243,230,216,.7)}
+body.collage .theme-devi-rush .btn:hover{background:#9e1b32;border-color:#9e1b32}
+body.collage .theme-devi-rush .showcase{background:linear-gradient(160deg,#2a0a12,#14050a);border-color:rgba(201,168,106,.35);box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+body.collage .theme-devi-rush .showcase .chip{background:#9e1b32}
+body.collage .theme-devi-rush .showcase .sc-title{border-color:rgba(201,168,106,.7);color:#f3e6d8}
+body.collage .theme-devi-rush .showcase .zoombtn{background:#e3a3b1;border-color:#e3a3b1;color:#2a0a12}
+body.collage .theme-devi-rush .ghead{position:relative;padding-top:46px}
+body.collage .theme-devi-rush .ghead::before{content:"";position:absolute;left:50%;top:0;width:300px;height:28px;margin-left:-150px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 30'%3E%3Cg fill='none' stroke='%23c9a86a' stroke-width='1.2'%3E%3Cpath d='M0 15h118M202 15h118'/%3E%3Cpath d='M118 15c10-12 22-12 28 0-6 12-18 12-28 0zM202 15c-10-12-22-12-28 0 6 12 18 12 28 0z'/%3E%3Cpath d='M160 3l8 12-8 12-8-12z' fill='%23c9a86a'/%3E%3Ccircle cx='140' cy='15' r='2' fill='%23c9a86a'/%3E%3Ccircle cx='180' cy='15' r='2' fill='%23c9a86a'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+body.collage .theme-devi-rush .ghead h4{font-family:"Cormorant Garamond","Noto Serif KR",serif}
+body.collage .theme-devi-rush .ghead .rule{background:linear-gradient(90deg,#c9a86a,rgba(201,168,106,0))}
+body.collage .theme-devi-rush .ghead .rule::after{background:#c9a86a}
+body.collage .theme-devi-rush .card{background:#24090f;border-color:rgba(201,168,106,.25)}
+body.collage .theme-devi-rush .card:hover{border-color:#e3a3b1}
+body.collage .theme-devi-rush .card:hover .cap{background:#9e1b32}
+body.collage .theme-devi-rush .card .zoom{background:#e3a3b1}
+body.collage .theme-devi-rush .board{--bd:rgba(201,168,106,.45);--acc:#9e1b32;--panel:#f6ece4;--stage:#efe2dc}
+body.collage .theme-devi-rush .note{color:rgba(243,230,216,.7)}
 </style>
 <script>
 /* test page (preview.html): banner, no editing, hidden from search */
@@ -1072,6 +1097,8 @@ const SVGS={
   cross:(w,c)=>`<svg viewBox="0 0 60 100" width="${w}"><path fill="${c}" d="M24 0h12l2 26 20-2v12l-20-2-2 66H24l-2-66-20 2V24l20 2z"/><path fill="none" stroke="${c}" stroke-width="2" d="M30 22l8 8-8 8-8-8z"/></svg>`,
   candle:(w,c)=>`<svg viewBox="0 0 40 130" width="${w}" style="filter:drop-shadow(0 0 10px ${c})"><path fill="${c}" d="M20 2c7 11 9 18 0 28-9-10-7-17 0-28z"/><path fill="#fff6dd" d="M20 14c3 6 4 9 0 15-4-6-3-9 0-15z"/><rect x="11" y="34" width="18" height="92" rx="2" fill="#efe6d2"/><path fill="#efe6d2" d="M11 40c-2 10 4 12 2 22h-2zM29 46c2 8-3 10-1 18h1z"/><rect x="5" y="122" width="30" height="6" rx="2" fill="#8a7a5c"/></svg>`,
   harle:(w,c)=>{ const n=Math.round(w/22); let d=""; for(let i=0;i<n;i++) d+=`<path ${i%2?`fill="none" stroke="${c}" stroke-width="1.2"`:`fill="${c}"`} d="M${i*22+11} 1l10 16-10 16-10-16z"/>`; return `<svg viewBox="0 0 ${n*22} 34" width="${w}">${d}</svg>`; },
+  heartf:(w,c)=>`<svg viewBox="0 0 100 110" width="${w}" fill="none" stroke="${c}" stroke-width="2.4"><path d="M50 104 10 62C-2 48 4 22 26 20c11-1 18 5 24 14 6-9 13-15 24-14 22 2 28 28 16 42z" fill="#4a0d18"/><path d="M50 94 18 61C9 51 13 32 29 31c9-1 15 5 21 12 6-7 12-13 21-12 16 1 20 20 11 30z"/><path d="M50 2v22M42 10h16" stroke-width="3"/><circle cx="50" cy="62" r="5" fill="${c}"/></svg>`,
+  bow:(w,c)=>`<svg viewBox="0 0 120 90" width="${w}" fill="#4a0d18" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"><path d="M60 34C44 14 14 6 8 22s12 30 52 16zM60 34c16-20 46-28 52-12s-12 30-52 16z"/><path d="M54 38 38 84l12-6 8 10 4-48zM66 38l16 46-12-6-8 10-4-48z"/><rect x="52" y="26" width="16" height="18" rx="5"/></svg>`,
   star:(w,c)=>`<svg viewBox="0 0 100 100" width="${w}"><path fill="${c}" d="M50 4l12 34h36l-29 21 11 35-30-21-30 21 11-35L2 38h36z"/></svg>`};
 const COLLAGE={
   home:{ dots:"#e0263f", papers:[["-40px","58%","170px","160px",-8,"news"],["calc(100% - 210px)","-50px","260px","110px",6]],
@@ -1081,9 +1108,9 @@ const COLLAGE={
     deco:[["img","hs_moon",{right:"3%",top:"40px"},160,-8],["img","hs_key2",{left:"600px",top:"18px"},260,-10],
       ["svg","spark",{left:"40%",top:"300px"},22,"#e2cf9c",0],["svg","spark",{right:"8%",top:"230px"},18,"#ff9a3d",0]],
     stk:[] },
-  "devi-rush":{ gothic:"#ff9dbb", dots:"#ff3d79", papers:[],
-    deco:[["img","dr_key1",{left:"600px",top:"10px"},230,-10],["img","dr_padlock",{right:"3%",top:"440px"},96,8],
-      ["svg","heart",{right:"6%",top:"60px"},40,"#ff3d79",-12],["svg","spark",{left:"40%",top:"300px"},20,"#ffd1df",0]],
+  "devi-rush":{ gothic:"#c9a86a", dots:"#ff3d79", papers:[],
+    deco:[["img","dv_key",{left:"590px",top:"14px"},250,-10],["img","dv_padlock",{right:"3%",top:"430px"},92,8],
+      ["svg","heartf",{right:"5.5%",top:"64px"},64,"#e8b4c0",-8]],
     stk:[] },
   "project-vs":{ light:1, dots:"#35b7e5", papers:[],
     deco:[["svg","splat",{right:"5%",top:"40px"},90,"#ffcf3d",0],["svg","splat",{left:"3%",top:"480px"},60,"#ff5d8f",-10],["svg","star",{left:"44%",top:"60px"},34,"#213a72",12]],
