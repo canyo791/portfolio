@@ -766,12 +766,73 @@ body.editing .tool-icons{display:none}
 @media(max-width:860px){.hfeat .pw-cap{display:none}}
 .bt-sep{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.65;margin:10px 0 -2px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
 .theme-project-vs .bt-sep{border-top-color:rgba(33,58,114,.2)}
+
+/* ===================== COLLAGE THEME (body.collage) ===================== */
+body.collage{--clg-bg:#14090d;--clg-red:#c8102e;--clg-red2:#8f0c22;--clg-paper:#ece3d3;--clg-ink:#121012}
+.clg{display:none}
+body.collage .page[data-page="home"] .hero{position:relative;overflow:hidden;color:var(--clg-paper);
+ background:
+  radial-gradient(circle at 78% 18%,rgba(255,80,90,.35),transparent 38%),
+  radial-gradient(circle,rgba(230,40,60,.55) 1.6px,transparent 2.2px) 0 0/14px 14px,
+  linear-gradient(160deg,#2a0d14 0%,#5a0f1d 45%,#1a080c 100%)!important}
+body.collage .page[data-page="home"] .hero::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.collage .clg{display:block;position:absolute;inset:0;pointer-events:none;z-index:1}
+body.collage .clg .stk,body.collage .clg .bat,body.collage .clg .burst{z-index:3}
+body.collage .clg-top{z-index:3}
+body.collage .page[data-page="home"] .hero .in{position:relative;z-index:2}
+/* torn paper blocks */
+.clg .paper{position:absolute;background:var(--clg-paper);box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.clg .paper::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.clg .news{position:absolute;font:800 13px/1.25 "Noto Sans KR",sans-serif;color:#2a2224;letter-spacing:.04em;padding:10px 14px;overflow:hidden;text-transform:uppercase}
+.clg .halftone{position:absolute;border-radius:50%;background:radial-gradient(circle,#e0263f 2px,transparent 2.6px) 0 0/10px 10px;opacity:.85}
+.clg .bat{position:absolute;fill:#0b0607}
+.clg .burst{position:absolute;fill:#ff5a1f}
+.clg .tape{position:absolute;width:96px;height:26px;background:rgba(236,227,211,.78);box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:3}
+/* animated character stickers (white cut-out edge) */
+.clg .stk{position:absolute;overflow:hidden;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 10px 10px rgba(0,0,0,.55))}
+.clg .stk img{position:absolute;max-width:none}
+/* text block as torn label */
+body.collage .page[data-page="home"] .hero .in>div:first-child{position:relative;background:var(--clg-paper);color:var(--clg-ink);padding:34px 36px 30px;transform:rotate(-1.6deg);box-shadow:0 18px 40px -16px rgba(0,0,0,.8);clip-path:var(--torn,none);align-self:center}
+body.collage .page[data-page="home"] .hero .in>div:first-child::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.collage .hero h1{font-weight:900!important;letter-spacing:-.04em!important;text-transform:uppercase}
+body.collage .hero h1 span:last-child{color:var(--clg-red)}
+body.collage .hero .pill{background:var(--clg-red)!important;color:#fff!important;transform:rotate(2deg);display:inline-block}
+body.collage .hero .btn.dark{background:var(--clg-red)!important;border-color:var(--clg-red)!important}
+/* selected work as taped photos */
+body.collage .hf-head b{color:var(--clg-paper)}body.collage .hf-head span{color:rgba(236,227,211,.7)}
+body.collage .hfeat .pw-media{border:7px solid var(--clg-paper)!important;border-bottom-width:7px!important;border-radius:2px!important;box-shadow:0 14px 26px -12px rgba(0,0,0,.85)!important;overflow:visible!important}
+body.collage .hfeat .pw:nth-child(1) .pw-media{transform:rotate(1.4deg)}
+body.collage .hfeat .pw:nth-child(2) .pw-media{transform:rotate(-1.8deg)}
+body.collage .hfeat .pw:nth-child(3) .pw-media{transform:rotate(1deg)}
+body.collage .hfeat .pw-media::before{content:"";position:absolute;top:-16px;left:50%;width:88px;height:24px;margin-left:-44px;background:rgba(236,227,211,.8);transform:rotate(-4deg);z-index:4;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+body.collage .hfeat .pw:nth-child(2) .pw-media::before{transform:rotate(5deg);left:20%}
+body.collage .hfeat .pw-ov{z-index:3}
+body.collage .pgarrow{filter:invert(1)}
+@media(max-width:860px){body.collage .clg .stk.big,body.collage .clg .news{display:none}}
+
+.clgp{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.page[data-page="home"] .hero>.clgp{z-index:1}
+.clgp .paper{position:absolute;background:#ece3d3;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.clgp.light .paper{background:#fff;box-shadow:0 8px 18px -10px rgba(33,58,114,.45)}
+.clgp .paper::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.clgp .news{position:absolute;font:800 13px/1.25 "Noto Sans KR",sans-serif;color:#2a2224;letter-spacing:.04em;padding:10px 14px;overflow:hidden}
+.clgp .halftone{position:absolute;border-radius:50%;background-size:10px 10px;opacity:.8}
+.clgp .svgd{position:absolute;line-height:0}
+.clgp .svgd svg{fill:#0b0607}
+.clgp .stk{position:absolute;line-height:0;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 10px 10px rgba(0,0,0,.5))}
+.clgp .stk img{display:block;width:auto}
+body.collage .projpage .tbg{background-image:radial-gradient(circle,color-mix(in srgb,var(--pdot,#e0263f) 45%,transparent) 1.4px,transparent 2px)!important;background-size:16px 16px!important}
+body.collage .theme-hallow-stone .tbg{--pdot:#7b5cd6;background-color:#17121f!important}
+body.collage .theme-devi-rush .tbg{--pdot:#ff3d79;background-color:#1d0a12!important}
+body.collage .theme-project-vs .tbg{--pdot:#35b7e5;background-color:#f6efe2!important}
+@media(max-width:860px){.clgp .stk.big,.clgp .news{display:none}}
 </style>
 <script>
 /* test page (preview.html): banner, no editing, hidden from search */
 if(/preview\.html$/i.test(location.pathname)){
   document.head.insertAdjacentHTML("beforeend",'<meta name="robots" content="noindex,nofollow"><style>#manage{display:none!important}.testbar{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:9999;background:#ff3d79;color:#fff;font:600 13px/1.4 "Noto Sans KR",sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(0,0,0,.5);pointer-events:none}</style>');
-  document.addEventListener("DOMContentLoaded",()=>document.body.insertAdjacentHTML("beforeend",'<div class="testbar">🧪 디자인 테스트 페이지 · 실제 홈페이지에는 아직 반영 안 됨</div>'));
+  document.addEventListener("DOMContentLoaded",()=>document.body.classList.add("collage")); document.addEventListener("DOMContentLoaded",()=>document.body.insertAdjacentHTML("beforeend",'<div class="testbar">🧪 디자인 테스트 페이지 · 실제 홈페이지에는 아직 반영 안 됨</div>'));
 }
 </script>
 </head>
@@ -987,7 +1048,7 @@ function ytEl(id, autoplay){
 
 /* ---------- keep each motion's drawing centered in its frame (canvas margins preserved in files) ---------- */
 let BBOX={};
-fetch("media/bbox.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{ BBOX=j||{}; document.querySelectorAll("img.ctr").forEach(placeC); }).catch(()=>{});
+fetch("media/bbox.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{ BBOX=j||{}; document.querySelectorAll("img.ctr").forEach(placeC); document.querySelectorAll(".clg .stk").forEach(d=>d._fit&&d._fit()); }).catch(()=>{});
 const CPAD=el=>el.classList.contains("bstage")?[56,24,24,24]:el.classList.contains("btm")?[6,6,6,6]:[10,10,10,10];
 function localBox(img){ // fallback: first frame alpha bounds
   try{ const W=img.naturalWidth,H=img.naturalHeight, k=Math.min(1,256/Math.max(W,H)), w=Math.max(1,Math.round(W*k)), h=Math.max(1,Math.round(H*k));
@@ -1014,6 +1075,59 @@ function centerize(root){
     if(img.complete&&img.naturalWidth) placeC(img); img.addEventListener("load",()=>placeC(img)); });
 }
 new MutationObserver(()=>{ cancelAnimationFrame(centerize._r); centerize._r=requestAnimationFrame(()=>centerize(document)); }).observe(document.body,{childList:true,subtree:true});
+
+/* ---------- collage decoration (home) ---------- */
+function tornPath(jag,seed){ let r=seed||7; const rnd=()=>{ r=(r*9301+49297)%233280; return r/233280; };
+  const pts=[]; const n=26;
+  for(let i=0;i<=n;i++) pts.push(`${(i/n*100).toFixed(1)}% ${(rnd()*jag).toFixed(1)}%`);
+  for(let i=0;i<=n;i++) pts.push(`${(100-rnd()*jag*.6).toFixed(1)}% ${(i/n*100).toFixed(1)}%`);
+  for(let i=n;i>=0;i--) pts.push(`${(i/n*100).toFixed(1)}% ${(100-rnd()*jag).toFixed(1)}%`);
+  for(let i=n;i>=0;i--) pts.push(`${(rnd()*jag*.6).toFixed(1)}% ${(i/n*100).toFixed(1)}%`);
+  return `polygon(${pts.join(",")})`; }
+const COLLAGE_BAT='<path d="M50 30c-4-8-12-10-18-6 2-6-2-12-8-14 1 5-1 9-5 11-6-3-13-2-19 4 7 0 11 3 13 8 5-3 10-2 13 2 3-5 8-6 12-3 1-2 6-4 12-2zm0 0c4-8 12-10 18-6-2-6 2-12 8-14-1 5 1 9 5 11 6-3 13-2 19 4-7 0-11 3-13 8-5-3-10-2-13 2-3-5-8-6-12-3-1-2-6-4-12-2z"/>';
+function sticker(name,h,css,rot,cls){
+  const d=document.createElement("div"); d.className="stk"+(cls?" "+cls:""); Object.assign(d.style,css); d.style.transform=`rotate(${rot||0}deg)`;
+  const img=new Image(); img.src=`media/collage/${name}.webp`; img.style.height=h+"px"; img.alt=""; d.appendChild(img); return d; }
+const SVGS={
+  bat:w=>`<svg viewBox="0 0 100 40" width="${w}">${COLLAGE_BAT}</svg>`,
+  burst:(w,c)=>`<svg viewBox="0 0 100 100" width="${w}"><path fill="${c}" d="M50 2l9 28 28-14-14 28 27 10-28 9 14 28-28-14-9 28-9-28-28 14 14-28-28-9 27-10-14-28 28 14z"/></svg>`,
+  heart:(w,c)=>`<svg viewBox="0 0 100 90" width="${w}"><path fill="${c}" d="M50 88 8 46C-6 32 2 6 24 4c12-1 20 6 26 16C56 10 64 3 76 4c22 2 30 28 16 42z"/></svg>`,
+  moon:(w,c)=>`<svg viewBox="0 0 100 100" width="${w}"><path fill="${c}" d="M62 6a46 46 0 1 0 32 66A40 40 0 0 1 62 6z"/></svg>`,
+  web:(w,c)=>`<svg viewBox="0 0 120 120" width="${w}" fill="none" stroke="${c}" stroke-width="1.2"><path d="M0 0l120 120M0 0l60 120M0 0l120 60M0 0l0 120M0 0l120 0"/><path d="M0 30q14 6 26-6 6 14 24 10M0 60q26 10 48-12 12 26 44 20M0 92q38 12 70-18 18 36 50 28"/></svg>`,
+  splat:(w,c)=>`<svg viewBox="0 0 100 100" width="${w}"><path fill="${c}" d="M50 10c8 0 10 12 18 10s12-10 18-2-4 14 2 20 14 6 10 16-14 4-16 12 6 16-4 20-12-8-20-4-8 16-18 12 0-14-8-18-18 4-20-6 10-12 6-20-16-8-10-16 14 0 18-6-2-16 6-20 10 6 18 2z"/></svg>`,
+  star:(w,c)=>`<svg viewBox="0 0 100 100" width="${w}"><path fill="${c}" d="M50 4l12 34h36l-29 21 11 35-30-21-30 21 11-35L2 38h36z"/></svg>`};
+const COLLAGE={
+  home:{ dots:"#e0263f", papers:[["-40px","58%","170px","160px",-8,"news"],["calc(100% - 210px)","-50px","260px","110px",6]],
+    deco:[["halftone",{left:"38%",top:"8%",width:"220px",height:"220px"}],["svg","burst",{left:"46%",bottom:"6%"},90,"#ff5a1f",-12],["svg","bat",{left:"33%",top:"6%"},70,null,-10],["svg","bat",{left:"58%",top:"3%"},46,null,12],["svg","bat",{left:"88%",top:"72%"},40,null,-14]],
+    stk:[["devi_idle",430,{left:"34%",top:"13%"},-3,"big"],["bat_idle",150,{left:"48%",top:"3%"},8],["pero_idle",170,{left:"31%",bottom:"3%"},-6],["painter_idle",210,{left:"53%",bottom:"2%"},5,"big"],["cat_idle",56,{right:"5%",top:"11%"},4]] },
+  "hallow-stone":{ dots:"#7b5cd6", papers:[["calc(100% - 330px)","40px","300px","110px",5],["-40px","330px","170px","130px",-7,"news"]],
+    deco:[["svg","moon",{right:"6%",top:"110px"},120,"#f3e6c8",0],["svg","web",{left:"0",top:"0"},170,"rgba(243,230,200,.5)",0],["halftone",{right:"18%",top:"30px",width:"200px",height:"200px",purple:1}],["svg","bat",{left:"40%",top:"40px"},60,null,-8],["svg","bat",{right:"30%",top:"200px"},44,null,10],["svg","bat",{left:"12%",top:"520px"},36,null,-14]],
+    stk:[["pero_idle",200,{left:"2%",top:"590px"},-5],["arachne_idle",210,{right:"1%",top:"760px"},6,"big"],["cat_idle",60,{right:"23%",top:"24px"},-4],["recorder_idle",140,{left:"44%",top:"560px"},4,"big"]] },
+  "devi-rush":{ dots:"#ff3d79", papers:[["calc(100% - 300px)","30px","280px","120px",-6,"news"],["-40px","420px","170px","110px",7]],
+    deco:[["svg","heart",{right:"24%",top:"40px"},70,"#ff3d79",-12],["svg","heart",{left:"4%",top:"40px"},46,"#ffd1df",10],["halftone",{left:"30%",top:"20px",width:"220px",height:"220px"}],["svg","burst",{right:"4%",top:"520px"},80,"#ffcf3d",8],["svg","bat",{left:"46%",top:"60px"},56,null,6]],
+    stk:[["devi_idle",250,{left:"0",top:"600px"},-4,"big"],["bat_idle",120,{right:"2%",top:"150px"},8],["rabbit_idle",170,{right:"2%",top:"760px"},5,"big"]] },
+  "project-vs":{ light:1, dots:"#35b7e5", papers:[["calc(100% - 320px)","30px","300px","110px",4,"news"],["-30px","470px","260px","110px",-6]],
+    deco:[["svg","splat",{right:"20%",top:"20px"},120,"#ffcf3d",0],["svg","splat",{left:"36%",top:"500px"},90,"#35b7e5",20],["svg","splat",{right:"4%",top:"420px"},80,"#ff5d8f",-10],["svg","star",{left:"44%",top:"40px"},50,"#213a72",12],["halftone",{right:"30%",top:"180px",width:"160px",height:"160px"}]],
+    stk:[["painter_idle",230,{right:"3%",top:"120px"},4,"big"],["painter_attack",190,{left:"1%",top:"540px"},-5,"big"]] }
+};
+function buildCollage(host,key){
+  host.querySelectorAll(":scope>.clgp").forEach(e=>e.remove());
+  if(!document.body.classList.contains("collage")) return;
+  const T=COLLAGE[key]; if(!T) return;
+  const c=document.createElement("div"); c.className="clgp"+(T.light?" light":""); c.setAttribute("aria-hidden","true"); c.style.setProperty("--dot",T.dots);
+  const add=(cls,css,html)=>{ const e=document.createElement("div"); e.className=cls; Object.assign(e.style,css); if(html) e.innerHTML=html; c.appendChild(e); return e; };
+  T.papers.forEach(([l,t,w,h,r,news],i)=>{ add("paper",{left:l,top:t,width:w,height:h,transform:`rotate(${r}deg)`,clipPath:tornPath(6,i*7+3)});
+    if(news) add("news",{left:l,top:t,width:w,height:h,transform:`rotate(${r}deg)`},"2D ANIMATOR · SPINE · SPRITE · MOTION · PORTFOLIO 2026 · ".repeat(8)); });
+  T.deco.forEach(d=>{ if(d[0]==="halftone"){ const e=add("halftone",d[1]); e.style.backgroundImage=`radial-gradient(circle,${T.dots} 2px,transparent 2.6px)`; }
+    else add("svgd",Object.assign({transform:`rotate(${d[5]||0}deg)`},d[2]),SVGS[d[1]](d[3],d[4])); });
+  T.stk.forEach(([n,h,css,r,cls])=>c.appendChild(sticker(n,h,css,r,cls)));
+  host.prepend(c);
+}
+function renderCollage(){
+  const hero=document.querySelector('.page[data-page="home"] .hero'); if(hero) buildCollage(hero,"home");
+  const lab=document.querySelector('.page[data-page="home"] .hero .in>div:first-child'); if(lab) lab.style.setProperty("--torn",tornPath(1.6,11));
+  document.querySelectorAll(".projpage").forEach(pg=>{ const t=pg.querySelector(".tbg"); if(t) buildCollage(t,pg.dataset.page); });
+}
 /* ---------- editable text ---------- */
 let B=[];
 const E=(obj,prop,tag="span",cls="")=>{ B.push([obj,prop]); return `<${tag} class="ed ${cls}" data-b="${B.length-1}"></${tag}>`; };
@@ -1360,7 +1474,7 @@ function renderProfile(){
   box.appendChild(add);
 }
 function renderHome(){
-  renderProfile();
+  renderProfile(); try{ renderCollage(); }catch(e){}
   const H=DATA.home=Object.assign({youtube:"",file:"",caption:"Animation Showreel",title:"Selected Work",sub:"참여 게임 프로젝트"},DATA.home||{});
   const box=document.getElementById("homeReel"); box.innerHTML="";
   const fr=document.createElement("div"); fr.className="hr-frame";
@@ -1500,6 +1614,7 @@ function render(){
   });
   renderHome();
   setupPages();
+  try{ renderCollage(); }catch(e){}
 }
 
 /* ---------- lightbox ---------- */
